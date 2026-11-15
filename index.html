@@ -248,7 +248,7 @@ textarea.fallback{width:100%;height:160px;font-family:var(--sans);font-size:.8re
         <p class="hint" style="margin-top:10px">Song Book del 19/10/2026. Títulos, géneros, formas y las tonalidades sin asterisco vienen del Song Book. Las tonalidades con asterisco (*), el tempo, la duración, la voz y el formato son estimados. Las "Sugerencias futuras" no se incluyen.</p>
         <div class="tablebox"><table id="cat"></table></div>
       </details>
-      <p class="foot">Versión 08/11/2026. Los tiempos son aproximados: en jazz la duración real depende de los solos. El generador cierra cada set entre 43:30 y 46:30.</p>
+      <p class="foot">Versión 15/11/2026. Los tiempos son aproximados: en jazz la duración real depende de los solos. El generador cierra cada set entre 43:30 y 46:30.</p>
     </main>
   </div>
 </div>
@@ -415,7 +415,7 @@ const CHARTS = {"A Foggy Day":{"k":"F","s":[["v",[["F^7",0,0,"",""],["Bb69",0,0,
 // Autoría de los temas originales de la banda.
 const AUTORES = {"Two Moons":"Sebastian Gahler","Everything In Its Right Place":"Radiohead · arr. Sharon Itoi","Make A Wish":"Sharon Itoi","Saver Waltz":"Iván Lee","Pastel De Papa":"Iván Lee","La Distancia":"Iván Lee"};
 // Melodías: página escaneada del Real Book (archivo, página del libro, volumen). Solo en la versión privada; la app pública no las incluye.
-const MELODIAS = {};
+const MELODIAS = {"Everything In Its Right Place":["melodias/everything-in-its-right-place.png","","partitura"],"La Distancia":["melodias/la-distancia.png","","partitura"],"Make A Wish":["melodias/make-a-wish.png","","partitura"],"Pastel De Papa":["melodias/pastel-de-papa.png","","partitura"],"Saver Waltz":["melodias/saver-waltz.png","","partitura"],"Two Moons":["melodias/two-moons.png","","partitura"]};
 const SONGS = RAW.map((r,i)=>({id:i,title:r[0],genres:r[1],key:r[2],keyOfficial:r[3],bpm:r[4],tempo:r[5],dur:r[6],vocal:r[7],trio:r[8],form:r[9]||"",
   blues:r[1].includes("Blues")||BLUES_FORM.includes(r[0]),
   latin:r[1].includes("Bossa / Latin")||r[0]==="St. Thomas"}));
