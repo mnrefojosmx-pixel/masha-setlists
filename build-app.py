@@ -8,6 +8,15 @@ now = datetime.datetime.now(datetime.timezone.utc)
 version = now.strftime("%Y%m%d%H%M")
 label = now.strftime("%d/%m/%Y")
 
+# las melodías (páginas del Real Book) quedan solo en la versión privada: la app es pública
+# (solo se publican las partituras propias de la banda)
+import json, shutil
+m = re.search(r'const MELODIAS = (\{.*?\});', src, flags=re.S)
+mel = {k: (v if v[2] == "partitura" else ["", v[1], v[2]]) for k, v in json.loads(m.group(1)).items()}  # Real Book: solo la referencia de página
+src = src[:m.start()] + "const MELODIAS = " + json.dumps(mel, ensure_ascii=False, separators=(',', ':')) + ";" + src[m.end():]
+os.makedirs(os.path.join(here, "app", "melodias"), exist_ok=True)
+for v in mel.values():
+    if v[0]: shutil.copy(os.path.join(here, v[0]), os.path.join(here, "app", v[0]))
 # sello de versión visible en el pie de página
 src = src.replace('<p class="foot">', f'<p class="foot">Versión {label}. ', 1)
 
