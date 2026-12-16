@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Másha Music Band</title>
-<meta name="claude:search" content="Sitio web de una banda de jazz de Baja California Sur: portada con foto en blanco y negro del trío en vivo, formatos de solista a cuarteto, repertorio, lugares donde tocó, galería y contacto. Diseño minimalista marfil y negro con tipografía serif, bilingüe español e inglés. Una web de músicos para bodas y eventos.">
+<meta name="claude:search" content="Sitio web de una banda de jazz de Baja California Sur: portada con foto en blanco y negro del trío en vivo, formatos de solista a cuarteto, repertorio, lugares donde tocó, galería, videos y contacto. Diseño minimalista marfil y negro con tipografía serif, bilingüe español e inglés. Una web de músicos para bodas y eventos.">
 <meta name="description" content="Másha Music Band · Jazz y música contemporánea para bodas, cenas privadas y eventos en San José del Cabo, Cabo San Lucas y Todos Santos.">
 <meta property="og:title" content="Másha Music Band">
 <meta property="og:description" content="Jazz & contemporary music · Los Cabos · Todos Santos">
@@ -116,6 +116,22 @@ section{padding-block:clamp(72px,10vw,128px)}
 .arrows button{width:48px;height:48px;border:1px solid var(--ink);background:none;color:var(--ink);font-size:20px;cursor:pointer}
 @media(max-width:600px){.strip{grid-auto-columns:82%}}
 
+/* videos */
+.videos{background:var(--deep);color:#EDEBE4}
+.videos .kick{color:#9a968c}
+.vgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:40px}
+.vid{all:unset;cursor:pointer;display:block;position:relative}
+.vid img,.vid iframe{width:100%;aspect-ratio:16/9;object-fit:cover;border:0;display:block;background:#000}
+.vid .play{position:absolute;top:0;left:0;right:0;aspect-ratio:16/9;display:grid;place-items:center;font-size:28px;color:#F4F3EF;background:rgba(20,19,17,.35);transition:background .2s}
+.vid:hover .play,.vid:focus-visible .play{background:rgba(20,19,17,.1)}
+.vid:focus-visible{outline:2px solid var(--brass);outline-offset:3px}
+.vid b{display:block;font-weight:400;font-size:15px;margin-top:10px;color:#cfccc3}
+.vgrid .vid:first-child{grid-column:span 2;grid-row:span 2}
+.vgrid .vid:first-child b{font-family:var(--display);font-size:19px;color:#EDEBE4}
+.more{margin-top:32px;font-size:15px}
+@media(max-width:900px){.vgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.vgrid{grid-template-columns:minmax(0,1fr)}.vgrid .vid:first-child{grid-column:auto;grid-row:auto}}
+.contact{border-top:1px solid #2f2d29}
 /* contact */
 .contact{background:var(--deep);color:#EDEBE4;text-align:center}
 .contact img.mark{width:96px;margin:0 auto 28px;filter:invert(1)}
@@ -141,6 +157,7 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;pa
       <a href="#formatos"><span lang="es">Formatos</span><span lang="en">Formats</span></a>
       <a href="#repertorio"><span lang="es">Repertorio</span><span lang="en">Repertoire</span></a>
       <a href="#galeria"><span lang="es">Galería</span><span lang="en">Gallery</span></a>
+      <a href="#videos">Videos</a>
       <a href="#contacto"><span lang="es">Contacto</span><span lang="en">Contact</span></a>
     </div>
     <div class="lg" role="group" aria-label="Idioma / Language">
@@ -240,7 +257,26 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;pa
       <img src="img/quartet.jpg" alt="Másha Quartet en El Ganzo" loading="lazy">
       <img src="img/trio-stage.jpg" alt="Trío en vivo" loading="lazy">
       <img src="img/hero.jpg" alt="Trío en blanco y negro" loading="lazy">
+      <img src="img/duo-vivo.jpg" alt="Másha Dueto en vivo" loading="lazy">
     </div>
+  </div>
+</section>
+
+<section class="videos" id="videos">
+  <div class="in">
+    <p class="kick">Videos</p>
+    <h2><span lang="es">Escúchanos tocar.</span><span lang="en">Hear us play.</span></h2>
+    <div class="vgrid">
+<button class="vid" data-id="da2RaBbkwKY" aria-label="Ver video: Másha Duet · Caravan / Take Five / Just The 2 Of Us"><img src="https://i.ytimg.com/vi/da2RaBbkwKY/hqdefault.jpg" alt="" loading="lazy"><span class="play">▶</span><b>Másha Duet · Caravan / Take Five / Just The 2 Of Us</b></button>
+<button class="vid" data-id="fH7xg0FWfDU" aria-label="Ver video: Fly Me To The Moon · Private Events"><img src="https://i.ytimg.com/vi/fH7xg0FWfDU/hqdefault.jpg" alt="" loading="lazy"><span class="play">▶</span><b>Fly Me To The Moon · Private Events</b></button>
+<button class="vid" data-id="Q2BTK5_ORqY" aria-label="Ver video: East Of The Sun"><img src="https://i.ytimg.com/vi/Q2BTK5_ORqY/hqdefault.jpg" alt="" loading="lazy"><span class="play">▶</span><b>East Of The Sun</b></button>
+<button class="vid" data-id="vaC8ql7X-8U" aria-label="Ver video: Moanin’"><img src="https://i.ytimg.com/vi/vaC8ql7X-8U/hqdefault.jpg" alt="" loading="lazy"><span class="play">▶</span><b>Moanin’</b></button>
+<button class="vid" data-id="Zm_zcNgiqg0" aria-label="Ver video: Night in Tunisia · feat. Parris Fleming"><img src="https://i.ytimg.com/vi/Zm_zcNgiqg0/hqdefault.jpg" alt="" loading="lazy"><span class="play">▶</span><b>Night in Tunisia · feat. Parris Fleming</b></button>
+<button class="vid" data-id="nUXy7-0CjYI" aria-label="Ver video: Moonglow"><img src="https://i.ytimg.com/vi/nUXy7-0CjYI/hqdefault.jpg" alt="" loading="lazy"><span class="play">▶</span><b>Moonglow</b></button>
+<button class="vid" data-id="75tjy7OvQmA" aria-label="Ver video: My Funny Valentine"><img src="https://i.ytimg.com/vi/75tjy7OvQmA/hqdefault.jpg" alt="" loading="lazy"><span class="play">▶</span><b>My Funny Valentine</b></button>
+<button class="vid" data-id="4Y1OO57gfMQ" aria-label="Ver video: Equinox"><img src="https://i.ytimg.com/vi/4Y1OO57gfMQ/hqdefault.jpg" alt="" loading="lazy"><span class="play">▶</span><b>Equinox</b></button>
+    </div>
+    <p class="more"><a href="https://www.youtube.com/@mashamusic.proyect/videos"><span lang="es">Más videos en YouTube</span><span lang="en">More videos on YouTube</span> →</a></p>
   </div>
 </section>
 
@@ -275,6 +311,7 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;pa
   document.getElementById('prev').addEventListener('click',()=>step(-1));
   document.getElementById('next').addEventListener('click',()=>step(1));
   strip.addEventListener('keydown',e=>{if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
+  document.querySelectorAll('.vid').forEach(b=>b.addEventListener('click',()=>{const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+b.dataset.id+'?autoplay=1&rel=0';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.title=b.getAttribute('aria-label');b.querySelector('img').replaceWith(f);b.querySelector('.play').remove();b.style.cursor='default'},{once:true}));
 }
 </script>
 </body>
