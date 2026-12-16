@@ -50,8 +50,13 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--brass);outline-offs
 
 /* hero */
 .hero{position:relative;min-height:min(100svh,920px);display:grid;align-items:end;background:var(--deep) url(img/fs-pool-trio.jpg) center 60%/cover;color:#F4F3EF}
-.hv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-@media(prefers-reduced-motion:reduce){.hv{display:none}}
+.kb{position:absolute;inset:0;overflow:hidden}
+.kb i{position:absolute;inset:0;background:center 60%/cover;opacity:0;animation:kb 28s infinite}
+.kb i:nth-child(1){opacity:1;animation-name:kb1}
+.kb i:nth-child(2){animation-delay:7s}.kb i:nth-child(3){animation-delay:14s}.kb i:nth-child(4){animation-delay:21s}
+@keyframes kb{0%{opacity:0;transform:scale(1.02)}5%{opacity:1}25%{opacity:1}32%{opacity:0;transform:scale(1.12)}100%{opacity:0}}
+@keyframes kb1{0%{opacity:1;transform:scale(1.02)}25%{opacity:1}32%{opacity:0;transform:scale(1.12)}95%{opacity:0;transform:scale(1.02)}100%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.kb i{animation:none}.kb i:not(:first-child){display:none}}
 .hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(20,19,17,.6) 0%,rgba(20,19,17,0) 55%),linear-gradient(180deg,rgba(20,19,17,.5) 0%,rgba(20,19,17,0) 30%,rgba(20,19,17,.25) 55%,rgba(20,19,17,.88) 100%)}
 .hero .in{position:relative;z-index:2;width:100%;padding-block:120px 64px;display:grid;gap:22px}
 .hero img.mark{width:clamp(84px,12vw,128px);filter:invert(1)}
@@ -118,6 +123,11 @@ section{padding-block:clamp(72px,10vw,128px)}
 .arrows button{width:48px;height:48px;border:1px solid var(--ink);background:none;color:var(--ink);font-size:20px;cursor:pointer}
 @media(max-width:600px){.strip{grid-auto-columns:82%}}
 
+/* trio sessions */
+.tgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:40px}
+.tv{margin:0}.tv video{width:100%;aspect-ratio:608/1080;object-fit:cover;background:#000;display:block}
+.tv figcaption{font-family:var(--display);font-size:18px;margin-top:10px}
+@media(max-width:900px){.tgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 /* videos */
 .videos{background:var(--deep);color:#EDEBE4}
 .videos .kick{color:#9a968c}
@@ -165,7 +175,7 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;pa
       <a href="#formatos"><span lang="es">Formatos</span><span lang="en">Formats</span></a>
       <a href="#repertorio"><span lang="es">Repertorio</span><span lang="en">Repertoire</span></a>
       <a href="#galeria"><span lang="es">Galería</span><span lang="en">Gallery</span></a>
-      <a href="#videos">Videos</a>
+      <a href="#trio">Videos</a>
       <a href="#contacto"><span lang="es">Contacto</span><span lang="en">Contact</span></a>
     </div>
     <div class="lg" role="group" aria-label="Idioma / Language">
@@ -175,7 +185,7 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;pa
 </nav>
 
 <header class="hero" id="top">
-  <video class="hv" autoplay muted loop playsinline preload="metadata" poster="img/hero-poster.jpg" aria-hidden="true"><source src="img/hero.mp4" type="video/mp4"></video>
+  <div class="kb" aria-hidden="true"><i style="background-image:url(img/fs-pool-trio.jpg)"></i><i style="background-image:url(img/fs-noche.jpg)"></i><i style="background-image:url(img/fs-bn.jpg)"></i><i style="background-image:url(img/fs-pool-stage.jpg)"></i></div>
   <div class="in">
     <img class="mark" src="img/logo.png" alt="Logo Másha">
     <h1>Másha Music</h1>
@@ -283,6 +293,14 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;pa
   </div>
 </section>
 
+<section class="trio" id="trio">
+  <div class="in">
+    <p class="kick"><span lang="es">Másha Trio · sesiones</span><span lang="en">Másha Trio · sessions</span></p>
+    <h2><span lang="es">Nuevas sesiones del trío.</span><span lang="en">New trio sessions.</span></h2>
+    <div class="tgrid"><figure class="tv"><video controls playsinline preload="none" poster="video/too-marvelous.jpg"><source src="video/too-marvelous.mp4" type="video/mp4"></video><figcaption>Too Marvelous For Words</figcaption></figure><figure class="tv"><video controls playsinline preload="none" poster="video/agua-de-beber.jpg"><source src="video/agua-de-beber.mp4" type="video/mp4"></video><figcaption>Água de Beber</figcaption></figure><figure class="tv"><video controls playsinline preload="none" poster="video/east-of-the-sun.jpg"><source src="video/east-of-the-sun.mp4" type="video/mp4"></video><figcaption>East Of The Sun</figcaption></figure><figure class="tv"><video controls playsinline preload="none" poster="video/night-and-day.jpg"><source src="video/night-and-day.mp4" type="video/mp4"></video><figcaption>Night And Day</figcaption></figure></div>
+  </div>
+</section>
+
 <section class="videos" id="videos">
   <div class="in">
     <p class="kick">Videos</p>
@@ -334,6 +352,7 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;pa
   document.getElementById('prev').addEventListener('click',()=>step(-1));
   document.getElementById('next').addEventListener('click',()=>step(1));
   strip.addEventListener('keydown',e=>{if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
+  document.querySelectorAll('.tv video').forEach(v=>v.addEventListener('play',()=>document.querySelectorAll('.tv video').forEach(o=>o!==v&&o.pause())));
   document.querySelectorAll('.vid').forEach(b=>b.addEventListener('click',()=>{const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+b.dataset.id+'?autoplay=1&rel=0';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.title=b.getAttribute('aria-label');b.querySelector('img').replaceWith(f);b.querySelector('.play').remove();b.style.cursor='default'},{once:true}));
 }
 </script>
