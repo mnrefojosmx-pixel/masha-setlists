@@ -56,6 +56,8 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--brass);outline-offs
 .kb i:nth-child(2){animation-delay:7s}.kb i:nth-child(3){animation-delay:14s}.kb i:nth-child(4){animation-delay:21s}
 @keyframes kb{0%{opacity:0;transform:scale(1.02)}5%{opacity:1}25%{opacity:1}32%{opacity:0;transform:scale(1.12)}100%{opacity:0}}
 @keyframes kb1{0%{opacity:1;transform:scale(1.02)}25%{opacity:1}32%{opacity:0;transform:scale(1.12)}95%{opacity:0;transform:scale(1.02)}100%{opacity:1}}
+.kb em{position:absolute;right:max(20px,4vw);bottom:28px;z-index:3;font-style:normal;font-size:13px;letter-spacing:.04em;color:#e6e3da;background:rgba(20,19,17,.45);padding:6px 12px}
+@media(max-width:600px){.kb em{bottom:auto;top:72px;right:16px;font-size:12px}}
 @media(prefers-reduced-motion:reduce){.kb i{animation:none}.kb i:not(:first-child){display:none}}
 .hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(20,19,17,.6) 0%,rgba(20,19,17,0) 55%),linear-gradient(180deg,rgba(20,19,17,.5) 0%,rgba(20,19,17,0) 30%,rgba(20,19,17,.25) 55%,rgba(20,19,17,.88) 100%)}
 .hero .in{position:relative;z-index:2;width:100%;padding-block:120px 64px;display:grid;gap:22px}
@@ -126,8 +128,14 @@ section{padding-block:clamp(72px,10vw,128px)}
 /* trio sessions */
 .tgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:40px}
 .tv{margin:0}.tv video{width:100%;aspect-ratio:608/1080;object-fit:cover;background:#000;display:block}
-.tv figcaption{font-family:var(--display);font-size:18px;margin-top:10px}
+.tv figcaption{font-family:var(--display);font-size:18px;margin-top:10px;line-height:1.25}
+.tv small{display:block;font-family:var(--body);font-size:13px;color:var(--muted);margin-top:4px}
 @media(max-width:900px){.tgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.promo{margin:40px 0 0}.promo video{width:100%;aspect-ratio:16/9;background:#000;display:block}
+.tgrid.six{grid-template-columns:repeat(6,minmax(0,1fr))}
+.videos .tv small{color:#9a968c}.videos .tv figcaption{font-size:16px}
+@media(max-width:1000px){.tgrid.six{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:520px){.tgrid.six{grid-template-columns:repeat(2,minmax(0,1fr))}}
 /* videos */
 .videos{background:var(--deep);color:#EDEBE4}
 .videos .kick{color:#9a968c}
@@ -144,6 +152,21 @@ section{padding-block:clamp(72px,10vw,128px)}
 @media(max-width:900px){.vgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.vgrid{grid-template-columns:minmax(0,1fr)}.vgrid .vid:first-child{grid-column:auto;grid-row:auto}}
 .contact{border-top:1px solid #2f2d29}
+/* quote form */
+.qf{max-width:860px;margin:48px auto 0;text-align:left;border:1px solid #2f2d29;padding:clamp(20px,4vw,40px)}
+.qf h3{font-size:26px;margin-bottom:20px}
+.qg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 20px}
+.qg .wide{grid-column:1/-1}
+.qf label{display:grid;gap:6px;font-size:13px;color:#9a968c}
+.qf input,.qf select{font:16px var(--body);color:#EDEBE4;background:transparent;border:0;border-bottom:1px solid #4a4741;padding:10px 0;min-height:44px;border-radius:0;width:100%;color-scheme:dark}
+.qf select option{background:#141311}
+.qf input:focus,.qf select:focus{outline:none;border-bottom-color:#EDEBE4}
+.qb{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.qb .btn{cursor:pointer;background:none;color:#EDEBE4;font:15px var(--body)}
+.qb .btn.fill{background:#F4F3EF;color:#141311}
+.qn{font-size:13px!important;color:#7d7a72!important;margin:14px 0 0!important;max-width:none!important}
+.qerr{color:#e0a8a0!important;font-size:14px!important;margin:12px 0 0!important;min-height:1em;max-width:none!important}
+@media(max-width:560px){.qg{grid-template-columns:minmax(0,1fr)}}
 /* contact */
 .contact{background:var(--deep);color:#EDEBE4;text-align:center}
 .contact img.mark{width:96px;margin:0 auto 28px;filter:invert(1)}
@@ -185,7 +208,7 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;pa
 </nav>
 
 <header class="hero" id="top">
-  <div class="kb" aria-hidden="true"><i style="background-image:url(img/fs-pool-trio.jpg)"></i><i style="background-image:url(img/fs-noche.jpg)"></i><i style="background-image:url(img/fs-bn.jpg)"></i><i style="background-image:url(img/fs-pool-stage.jpg)"></i></div>
+  <div class="kb"><i style="background-image:url(img/fs-pool-trio.jpg)"><em><span lang="es">Evento · Four Seasons Los Cabos 2026</span><span lang="en">Event · Four Seasons Los Cabos 2026</span></em></i><i style="background-image:url(img/fs-noche.jpg)"><em><span lang="es">Evento · Four Seasons Los Cabos 2026</span><span lang="en">Event · Four Seasons Los Cabos 2026</span></em></i><i style="background-image:url(img/fs-bn.jpg)"><em><span lang="es">Evento · Four Seasons Los Cabos 2026</span><span lang="en">Event · Four Seasons Los Cabos 2026</span></em></i><i style="background-image:url(img/violeta-trio.jpg)"><em>Violeta Wine Bar · Todos Santos</em></i></div>
   <div class="in">
     <img class="mark" src="img/logo.png" alt="Logo Másha">
     <h1>Másha Music</h1>
@@ -204,16 +227,16 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;pa
     <div>
       <p class="kick"><span lang="es">Nosotros</span><span lang="en">About</span></p>
       <h2><span lang="es">El sonido del jazz de raíz, con oído de hoy.</span><span lang="en">Roots jazz, heard with today’s ears.</span></h2>
-      <p lang="es">Másha reúne músicos de Japón, Argentina y México con base en Baja California Sur. Buscamos el sonido del jazz tradicional y lo cruzamos con el jazz moderno y con músicas actuales llevadas a nuestra propia sonoridad: swing vocal, bebop, bossa nova, latin, funk, soul y neo soul.</p>
-      <p lang="en">Másha brings together musicians from Japan, Argentina and Mexico, based in Baja California Sur. We chase the sound of traditional jazz and blend it with modern jazz and today’s music, shaped to our own voice: vocal swing, bebop, bossa nova, latin, funk, soul and neo soul.</p>
-      <p lang="es">Tenemos residencias de temporada en venues de Todos Santos y tocamos en festivales de jazz de la región y en eventos privados.</p>
-      <p lang="en">We hold seasonal residencies at venues in Todos Santos and play the region’s jazz festivals and private events.</p>
+      <p lang="es">Másha reúne músicos de Japón y Argentina, con invitados de México, Estados Unidos y Canadá, con base en Baja California Sur. Buscamos el sonido del jazz tradicional y lo cruzamos con el jazz moderno y con músicas actuales llevadas a nuestra propia sonoridad: swing vocal, bebop, bossa nova, latin, funk, soul y neo soul.</p>
+      <p lang="en">Másha brings together musicians from Japan and Argentina, with guests from Mexico, the US and Canada, based in Baja California Sur. We chase the sound of traditional jazz and blend it with modern jazz and today’s music, shaped to our own voice: vocal swing, bebop, bossa nova, latin, funk, soul and neo soul.</p>
+      <p lang="es">Tenemos residencias de temporada en Todos Santos, San José del Cabo y Cabo San Lucas, y tocamos en festivales de jazz de la región y en eventos privados.</p>
+      <p lang="en">We hold seasonal residencies in Todos Santos, San José del Cabo and Cabo San Lucas, and play the region’s jazz festivals and private events.</p>
       <div class="band">
-        <div><b>Sharon Itoi</b><span lang="es">Piano y voz</span><span lang="en">Piano &amp; vocals</span></div>
-        <div><b>Mariano Refojos</b><span lang="es">Batería</span><span lang="en">Drums</span></div>
-        <div><b>Iván Lee</b><span lang="es">Contrabajo</span><span lang="en">Double bass</span></div>
+        <div><b>Sharon Itoi</b><span lang="es">Piano y voz · Japón</span><span lang="en">Piano &amp; vocals · Japan</span></div>
+        <div><b>Mariano Refojos</b><span lang="es">Batería y audio · Argentina</span><span lang="en">Drums &amp; audio · Argentina</span></div>
+        <div><b>Iván Lee</b><span lang="es">Contrabajo · Argentina</span><span lang="en">Double bass · Argentina</span></div>
       </div>
-      <p class="guests"><span lang="es">Invitados frecuentes:</span><span lang="en">Frequent guests:</span> David Cantoni, Parris Fleming, Terry Townson, Howard Clifford, Monse Arias, Guayo Méndez.</p>
+      <p class="guests"><span lang="es">Invitados frecuentes:</span><span lang="en">Frequent guests:</span> Leo Dann (saxo / sax), David Cantoni, Parris Fleming, Terry Townson, Howard Clifford, Monse Arias, Guayo Méndez.</p>
     </div>
     <figure>
       <img src="img/trio-stage.jpg" alt="Másha Trio en vivo: piano, batería y contrabajo" loading="lazy">
@@ -295,26 +318,18 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;pa
 
 <section class="trio" id="trio">
   <div class="in">
-    <p class="kick"><span lang="es">Másha Trio · sesiones</span><span lang="en">Másha Trio · sessions</span></p>
-    <h2><span lang="es">Nuevas sesiones del trío.</span><span lang="en">New trio sessions.</span></h2>
-    <div class="tgrid"><figure class="tv"><video controls playsinline preload="none" poster="video/too-marvelous.jpg"><source src="video/too-marvelous.mp4" type="video/mp4"></video><figcaption>Too Marvelous For Words</figcaption></figure><figure class="tv"><video controls playsinline preload="none" poster="video/agua-de-beber.jpg"><source src="video/agua-de-beber.mp4" type="video/mp4"></video><figcaption>Água de Beber</figcaption></figure><figure class="tv"><video controls playsinline preload="none" poster="video/east-of-the-sun.jpg"><source src="video/east-of-the-sun.mp4" type="video/mp4"></video><figcaption>East Of The Sun</figcaption></figure><figure class="tv"><video controls playsinline preload="none" poster="video/night-and-day.jpg"><source src="video/night-and-day.mp4" type="video/mp4"></video><figcaption>Night And Day</figcaption></figure></div>
+    <p class="kick">Másha Trio · cover versions</p>
+    <h2>New Trio Sessions</h2>
+    <div class="tgrid"><figure class="tv"><video controls playsinline preload="none" poster="video/too-marvelous.jpg"><source src="video/too-marvelous.mp4" type="video/mp4"></video><figcaption>Too Marvelous For Words<small>Richard A. Whiting &amp; Johnny Mercer</small></figcaption></figure><figure class="tv"><video controls playsinline preload="none" poster="video/agua-de-beber.jpg"><source src="video/agua-de-beber.mp4" type="video/mp4"></video><figcaption>Água de Beber<small>Antônio Carlos Jobim &amp; Vinicius de Moraes</small></figcaption></figure><figure class="tv"><video controls playsinline preload="none" poster="video/east-of-the-sun.jpg"><source src="video/east-of-the-sun.mp4" type="video/mp4"></video><figcaption>East Of The Sun<small>Brooks Bowman</small></figcaption></figure><figure class="tv"><video controls playsinline preload="none" poster="video/night-and-day.jpg"><source src="video/night-and-day.mp4" type="video/mp4"></video><figcaption>Night And Day<small>Cole Porter</small></figcaption></figure></div>
   </div>
 </section>
 
 <section class="videos" id="videos">
   <div class="in">
     <p class="kick">Videos</p>
-    <h2><span lang="es">Escúchanos tocar.</span><span lang="en">Hear us play.</span></h2>
-    <div class="vgrid">
-<button class="vid" data-id="da2RaBbkwKY" aria-label="Ver video: Másha Duet · Caravan / Take Five / Just The 2 Of Us"><img src="https://i.ytimg.com/vi/da2RaBbkwKY/hqdefault.jpg" alt="" loading="lazy"><span class="play">▶</span><b>Másha Duet · Caravan / Take Five / Just The 2 Of Us</b></button>
-<button class="vid" data-id="fH7xg0FWfDU" aria-label="Ver video: Fly Me To The Moon · Private Events"><img src="https://i.ytimg.com/vi/fH7xg0FWfDU/hqdefault.jpg" alt="" loading="lazy"><span class="play">▶</span><b>Fly Me To The Moon · Private Events</b></button>
-<button class="vid" data-id="Q2BTK5_ORqY" aria-label="Ver video: East Of The Sun"><img src="https://i.ytimg.com/vi/Q2BTK5_ORqY/hqdefault.jpg" alt="" loading="lazy"><span class="play">▶</span><b>East Of The Sun</b></button>
-<button class="vid" data-id="vaC8ql7X-8U" aria-label="Ver video: Moanin’"><img src="https://i.ytimg.com/vi/vaC8ql7X-8U/hqdefault.jpg" alt="" loading="lazy"><span class="play">▶</span><b>Moanin’</b></button>
-<button class="vid" data-id="Zm_zcNgiqg0" aria-label="Ver video: Night in Tunisia · feat. Parris Fleming"><img src="https://i.ytimg.com/vi/Zm_zcNgiqg0/hqdefault.jpg" alt="" loading="lazy"><span class="play">▶</span><b>Night in Tunisia · feat. Parris Fleming</b></button>
-<button class="vid" data-id="nUXy7-0CjYI" aria-label="Ver video: Moonglow"><img src="https://i.ytimg.com/vi/nUXy7-0CjYI/hqdefault.jpg" alt="" loading="lazy"><span class="play">▶</span><b>Moonglow</b></button>
-<button class="vid" data-id="75tjy7OvQmA" aria-label="Ver video: My Funny Valentine"><img src="https://i.ytimg.com/vi/75tjy7OvQmA/hqdefault.jpg" alt="" loading="lazy"><span class="play">▶</span><b>My Funny Valentine</b></button>
-<button class="vid" data-id="4Y1OO57gfMQ" aria-label="Ver video: Equinox"><img src="https://i.ytimg.com/vi/4Y1OO57gfMQ/hqdefault.jpg" alt="" loading="lazy"><span class="play">▶</span><b>Equinox</b></button>
-    </div>
+    <h2><span lang="es">Four Seasons Los Cabos 2026.</span><span lang="en">Four Seasons Los Cabos 2026.</span></h2>
+    <figure class="promo"><video controls playsinline preload="none" poster="video/four-seasons-promo.jpg"><source src="video/four-seasons-promo.mp4" type="video/mp4"></video></figure>
+    <div class="tgrid six"><figure class="tv"><video controls playsinline preload="none" poster="video/duo-medley.jpg"><source src="video/duo-medley.mp4" type="video/mp4"></video><figcaption>Caravan / Take Five / Just The Two Of Us<small>Másha Duet</small></figcaption></figure><figure class="tv"><video controls playsinline preload="none" poster="video/fly-me-to-the-moon.jpg"><source src="video/fly-me-to-the-moon.mp4" type="video/mp4"></video><figcaption>Fly Me To The Moon<small>Bart Howard</small></figcaption></figure><figure class="tv"><video controls playsinline preload="none" poster="video/moonglow.jpg"><source src="video/moonglow.mp4" type="video/mp4"></video><figcaption>Moonglow<small>Hudson, DeLange &amp; Mills</small></figcaption></figure><figure class="tv"><video controls playsinline preload="none" poster="video/moanin.jpg"><source src="video/moanin.mp4" type="video/mp4"></video><figcaption>Moanin’<small>Bobby Timmons</small></figcaption></figure><figure class="tv"><video controls playsinline preload="none" poster="video/equinox.jpg"><source src="video/equinox.mp4" type="video/mp4"></video><figcaption>Equinox<small>John Coltrane</small></figcaption></figure><figure class="tv"><video controls playsinline preload="none" poster="video/crazy-race.jpg"><source src="video/crazy-race.mp4" type="video/mp4"></video><figcaption>Crazy Race<small>Másha Trio · live</small></figcaption></figure></div>
     <p class="more"><a href="https://www.youtube.com/@mashamusic.proyect/videos"><span lang="es">Más videos en YouTube</span><span lang="en">More videos on YouTube</span> →</a></p>
   </div>
 </section>
@@ -325,6 +340,26 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;pa
     <h2><span lang="es">Hablemos de tu evento.</span><span lang="en">Let’s talk about your event.</span></h2>
     <p lang="es">Cada cotización se arma para cada evento. Escríbenos con la fecha, el lugar y el número de invitados.</p>
     <p lang="en">Every quote is made for each event. Write to us with the date, venue and number of guests.</p>
+    <form class="qf" id="qf" novalidate>
+      <h3><span lang="es">Cotización rápida</span><span lang="en">Quick quote</span></h3>
+      <div class="qg">
+        <label><span lang="es">Nombre</span><span lang="en">Name</span><input id="q-name" autocomplete="name" required></label>
+        <label><span lang="es">Tipo de evento</span><span lang="en">Event type</span><select id="q-type"><option value="Boda|Wedding">Boda / Wedding</option><option value="Cena privada|Private dinner">Cena privada / Private dinner</option><option value="Evento corporativo|Corporate event">Corporativo / Corporate</option><option value="Otro|Other">Otro / Other</option></select></label>
+        <label><span lang="es">Fecha</span><span lang="en">Date</span><input id="q-date" type="date" required></label>
+        <label><span lang="es">Horario</span><span lang="en">Time</span><input id="q-time" placeholder="19:00 – 22:00"></label>
+        <label><span lang="es">Horas de música a cubrir</span><span lang="en">Hours of music to cover</span><input id="q-hours" type="number" min="1" max="12" step="0.5" inputmode="decimal"></label>
+        <label><span lang="es">Sets en vivo (45 min)</span><span lang="en">Live sets (45 min)</span><input id="q-sets" type="number" min="1" max="6" inputmode="numeric"></label>
+        <label><span lang="es">Invitados</span><span lang="en">Guests</span><input id="q-guests" type="number" min="1" inputmode="numeric"></label>
+        <label><span lang="es">Formato</span><span lang="en">Format</span><select id="q-format"><option value="Solista|Solo">Solista / Solo</option><option value="Dúo|Duo">Dúo / Duo</option><option value="Trío|Trio" selected>Trío / Trio</option><option value="Cuarteto|Quartet">Cuarteto / Quartet</option><option value="Quinteto|Quintet">Quinteto / Quintet</option></select></label>
+        <label class="wide"><span lang="es">Venue y ubicación</span><span lang="en">Venue &amp; location</span><input id="q-venue" placeholder="Four Seasons, Cabo del Sol…"></label>
+      </div>
+      <p class="qerr" id="qerr" role="alert"></p>
+      <div class="qb">
+        <button type="button" class="btn fill" id="q-mail"><span lang="es">Enviar por correo</span><span lang="en">Send by email</span></button>
+        <button type="button" class="btn" id="q-wa"><span lang="es">Enviar por WhatsApp</span><span lang="en">Send via WhatsApp</span></button>
+      </div>
+      <p class="qn"><span lang="es">Se abre tu correo o WhatsApp con los datos listos; puedes agregar lo que quieras antes de enviar.</span><span lang="en">Your email or WhatsApp opens with the details filled in; add anything you like before sending.</span></p>
+    </form>
     <div class="clist">
       <a href="mailto:mashamusicinfo@gmail.com"><small>Email</small><b>mashamusicinfo@gmail.com</b></a>
       <a href="https://wa.me/526241821519"><small>WhatsApp · Mariano</small><b>+52 624 182 1519</b></a>
@@ -352,8 +387,17 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;pa
   document.getElementById('prev').addEventListener('click',()=>step(-1));
   document.getElementById('next').addEventListener('click',()=>step(1));
   strip.addEventListener('keydown',e=>{if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
-  document.querySelectorAll('.tv video').forEach(v=>v.addEventListener('play',()=>document.querySelectorAll('.tv video').forEach(o=>o!==v&&o.pause())));
+  document.querySelectorAll('section video').forEach(v=>v.addEventListener('play',()=>document.querySelectorAll('section video').forEach(o=>o!==v&&o.pause())));
   document.querySelectorAll('.vid').forEach(b=>b.addEventListener('click',()=>{const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+b.dataset.id+'?autoplay=1&rel=0';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.title=b.getAttribute('aria-label');b.querySelector('img').replaceWith(f);b.querySelector('.play').remove();b.style.cursor='default'},{once:true}));
+  const q=id=>document.getElementById('q-'+id);
+  const msg=()=>{const L=root.dataset.l,pick=v=>v.split('|')[L==='en'?1:0],f=['name','date','time','hours','sets','guests','venue'].reduce((o,k)=>(o[k]=q(k).value.trim(),o),{});
+    if(!f.name||!f.date){document.getElementById('qerr').textContent=L==='en'?'Please add your name and the event date.':'Agrega tu nombre y la fecha del evento.';return null}
+    document.getElementById('qerr').textContent='';
+    const T=L==='en'?['Quote request · Másha Music Band','Name','Event','Date','Time','Hours of music','Live sets','Guests','Format','Venue','Anything else:']:['Solicitud de cotización · Másha Music Band','Nombre','Evento','Fecha','Horario','Horas de música','Sets en vivo','Invitados','Formato','Venue','¿Algo más?:'];
+    const rows=[[T[1],f.name],[T[2],pick(q('type').value)],[T[3],f.date],[T[4],f.time],[T[5],f.hours],[T[6],f.sets],[T[7],f.guests],[T[8],pick(q('format').value)],[T[9],f.venue]].filter(r=>r[1]).map(r=>r[0]+': '+r[1]);
+    return {subj:T[0]+' · '+f.date,body:T[0]+'\n\n'+rows.join('\n')+'\n\n'+T[10]+'\n'}};
+  document.getElementById('q-mail').addEventListener('click',()=>{const m=msg();if(m)location.href='mailto:mashamusicinfo@gmail.com?subject='+encodeURIComponent(m.subj)+'&body='+encodeURIComponent(m.body)});
+  document.getElementById('q-wa').addEventListener('click',()=>{const m=msg();if(m)window.open('https://wa.me/526241821519?text='+encodeURIComponent(m.body),'_blank','noopener')});
 }
 </script>
 <a class="fab" href="https://wa.me/526241821519" aria-label="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.2-4A8 8 0 1 1 8.3 19z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9.2 8.3c.3-.5.8-.4 1 0l.7 1.5c.1.3 0 .6-.2.8l-.5.5c.5 1.1 1.4 2 2.6 2.6l.5-.5c.2-.2.5-.3.8-.2l1.5.7c.4.2.5.7 0 1-.8.7-1.8.9-2.8.4a8.4 8.4 0 0 1-4-4c-.5-1-.3-2 .4-2.8z" fill="currentColor"/></svg></a>
