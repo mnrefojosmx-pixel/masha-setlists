@@ -50,8 +50,10 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--brass);outline-offs
 
 /* hero */
 .hero{position:relative;min-height:min(100svh,920px);display:grid;align-items:end;background:var(--deep) url(img/fs-pool-trio.jpg) center 60%/cover;color:#F4F3EF}
-.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(20,19,17,.6) 0%,rgba(20,19,17,0) 55%),linear-gradient(180deg,rgba(20,19,17,.5) 0%,rgba(20,19,17,0) 30%,rgba(20,19,17,.25) 55%,rgba(20,19,17,.88) 100%)}
-.hero .in{position:relative;width:100%;padding-block:120px 64px;display:grid;gap:22px}
+.hv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+@media(prefers-reduced-motion:reduce){.hv{display:none}}
+.hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(20,19,17,.6) 0%,rgba(20,19,17,0) 55%),linear-gradient(180deg,rgba(20,19,17,.5) 0%,rgba(20,19,17,0) 30%,rgba(20,19,17,.25) 55%,rgba(20,19,17,.88) 100%)}
+.hero .in{position:relative;z-index:2;width:100%;padding-block:120px 64px;display:grid;gap:22px}
 .hero img.mark{width:clamp(84px,12vw,128px);filter:invert(1)}
 .hero h1{font-size:clamp(44px,7.5vw,84px);letter-spacing:-.01em}
 .hero p.lead{font-family:var(--display);font-style:italic;font-size:clamp(18px,2.4vw,24px);max-width:34ch;margin:0;color:#e6e3da}
@@ -173,6 +175,7 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;pa
 </nav>
 
 <header class="hero" id="top">
+  <video class="hv" autoplay muted loop playsinline preload="metadata" poster="img/hero-poster.jpg" aria-hidden="true"><source src="img/hero.mp4" type="video/mp4"></video>
   <div class="in">
     <img class="mark" src="img/logo.png" alt="Logo Másha">
     <h1>Másha Music</h1>
