@@ -51,11 +51,11 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--brass);outline-offs
 /* hero */
 .hero{position:relative;min-height:min(100svh,920px);display:grid;align-items:end;background:var(--deep) url(img/fs-pool-trio.jpg) center 60%/cover;color:#F4F3EF}
 .kb{position:absolute;inset:0;overflow:hidden}
-.kb i{position:absolute;inset:0;background:center 60%/cover;opacity:0;animation:kb 28s infinite}
+.kb i{position:absolute;inset:0;background:center 60%/cover;opacity:0;animation:kb 21s infinite}
 .kb i:nth-child(1){opacity:1;animation-name:kb1}
-.kb i:nth-child(2){animation-delay:7s}.kb i:nth-child(3){animation-delay:14s}.kb i:nth-child(4){animation-delay:21s}
-@keyframes kb{0%{opacity:0;transform:scale(1.02)}5%{opacity:1}25%{opacity:1}32%{opacity:0;transform:scale(1.12)}100%{opacity:0}}
-@keyframes kb1{0%{opacity:1;transform:scale(1.02)}25%{opacity:1}32%{opacity:0;transform:scale(1.12)}95%{opacity:0;transform:scale(1.02)}100%{opacity:1}}
+.kb i:nth-child(2){animation-delay:7s}.kb i:nth-child(3){animation-delay:14s}
+@keyframes kb{0%{opacity:0;transform:scale(1.02)}6%{opacity:1}33%{opacity:1}40%{opacity:0;transform:scale(1.12)}100%{opacity:0}}
+@keyframes kb1{0%{opacity:1;transform:scale(1.02)}33%{opacity:1}40%{opacity:0;transform:scale(1.12)}94%{opacity:0;transform:scale(1.02)}100%{opacity:1}}
 .kb em{position:absolute;right:max(20px,4vw);bottom:28px;z-index:3;font-style:normal;font-size:13px;letter-spacing:.04em;color:#e6e3da;background:rgba(20,19,17,.45);padding:6px 12px}
 @media(max-width:600px){.kb em{bottom:auto;top:72px;right:16px;font-size:12px}}
 @media(prefers-reduced-motion:reduce){.kb i{animation:none}.kb i:not(:first-child){display:none}}
@@ -136,6 +136,30 @@ section{padding-block:clamp(72px,10vw,128px)}
 .videos .tv small{color:#9a968c}.videos .tv figcaption{font-size:16px}
 @media(max-width:1000px){.tgrid.six{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:520px){.tgrid.six{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* new sections */
+.live .tgrid{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:900px){.live .tgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.duo{background:#EDEBE4;color:#1E1D19}
+.duo .in{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(32px,6vw,88px);align-items:center}
+.duo .tv{max-width:360px;justify-self:center;width:100%}
+.duo p{color:#3a3833}
+@media(max-width:820px){.duo .in{grid-template-columns:minmax(0,1fr)}}
+.res{background:#0d0c0b;color:#F4F3EF}
+.res .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(32px,5vw,72px);align-items:center}
+.res .kick{color:#b8a2c6}
+.res h2{font-size:clamp(34px,5vw,54px)}
+.res .when{font-family:var(--display);font-size:24px;margin:22px 0 4px;color:#b8a2c6}
+.res .where2{font-size:16px;letter-spacing:.04em;margin:0 0 18px}
+.res em{color:#b8a2c6;font-style:normal}
+.res p{color:#cfccc3}
+.flyers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.flyers img{width:100%;aspect-ratio:4/5;object-fit:cover;border:1px solid #2f2d29}
+@media(max-width:820px){.res .in{grid-template-columns:minmax(0,1fr)}}
+.fest .fgrid2{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:40px}
+.fest figure{margin:0}.fest img{width:100%;aspect-ratio:4/5;object-fit:cover;background:#ddd}
+.fest figcaption{font-family:var(--display);font-size:20px;margin-top:12px;line-height:1.25}
+.fest small{display:block;font-family:var(--body);font-size:14px;color:var(--muted);margin-top:4px}
+@media(max-width:820px){.fest .fgrid2{grid-template-columns:minmax(0,1fr)}.fest img{aspect-ratio:auto}}
 /* videos */
 .videos{background:var(--deep);color:#EDEBE4}
 .videos .kick{color:#9a968c}
@@ -195,11 +219,12 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;pa
     <a class="brand" href="#top"><img src="img/logo.png" alt="">Másha Music</a>
     <div class="links">
       <a href="#nosotros"><span lang="es">Nosotros</span><span lang="en">About</span></a>
-      <a href="#formatos"><span lang="es">Formatos</span><span lang="en">Formats</span></a>
+      <a href="#trio">Sessions</a>
       <a href="#repertorio"><span lang="es">Repertorio</span><span lang="en">Repertoire</span></a>
       <a href="#galeria"><span lang="es">Galería</span><span lang="en">Gallery</span></a>
-      <a href="#trio">Videos</a>
-      <a href="#contacto"><span lang="es">Contacto</span><span lang="en">Contact</span></a>
+      <a href="#fourseasons">Videos</a>
+      <a href="#residencia"><span lang="es">Residencia</span><span lang="en">Residency</span></a>
+      <a href="#contacto"><span lang="es">Cotizar</span><span lang="en">Quote</span></a>
     </div>
     <div class="lg" role="group" aria-label="Idioma / Language">
       <button id="l-es" aria-pressed="true">ES</button><button id="l-en" aria-pressed="false">EN</button>
@@ -208,7 +233,7 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;pa
 </nav>
 
 <header class="hero" id="top">
-  <div class="kb"><i style="background-image:url(img/fs-pool-trio.jpg)"><em><span lang="es">Evento · Four Seasons Los Cabos 2026</span><span lang="en">Event · Four Seasons Los Cabos 2026</span></em></i><i style="background-image:url(img/fs-noche.jpg)"><em><span lang="es">Evento · Four Seasons Los Cabos 2026</span><span lang="en">Event · Four Seasons Los Cabos 2026</span></em></i><i style="background-image:url(img/fs-bn.jpg)"><em><span lang="es">Evento · Four Seasons Los Cabos 2026</span><span lang="en">Event · Four Seasons Los Cabos 2026</span></em></i><i style="background-image:url(img/violeta-trio.jpg)"><em>Violeta Wine Bar · Todos Santos</em></i></div>
+  <div class="kb"><i style="background-image:url(img/fs-pool-trio.jpg)"><em><span lang="es">Evento · Four Seasons Los Cabos 2026</span><span lang="en">Event · Four Seasons Los Cabos 2026</span></em></i><i style="background-image:url(img/fs-bn.jpg)"><em><span lang="es">Evento · Four Seasons Los Cabos 2026</span><span lang="en">Event · Four Seasons Los Cabos 2026</span></em></i><i style="background-image:url(img/violeta-trio.jpg)"><em>Violeta Wine Bar · Todos Santos</em></i></div>
   <div class="in">
     <img class="mark" src="img/logo.png" alt="Logo Másha">
     <h1>Másha Music</h1>
@@ -244,18 +269,11 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;pa
   </div>
 </section>
 
-<section class="formats" id="formatos">
+<section class="trio" id="trio">
   <div class="in">
-    <p class="kick"><span lang="es">Formatos</span><span lang="en">Formats</span></p>
-    <h2><span lang="es">Del solista al cuarteto, a la medida del momento.</span><span lang="en">From solo to quartet, sized to the moment.</span></h2>
-    <div class="fgrid">
-      <div><span class="n">1</span><h3><span lang="es">Solista</span><span lang="en">Solo</span></h3><p lang="es">Piano y voz para ceremonias íntimas y cócteles.</p><p lang="en">Piano and vocals for intimate ceremonies and cocktails.</p></div>
-      <div><span class="n">2</span><h3><span lang="es">Dúo</span><span lang="en">Duo</span></h3><p lang="es">Piano, voz y batería: elegante y con pulso.</p><p lang="en">Piano, vocals and drums: elegant, with a pulse.</p></div>
-      <div><span class="n">3</span><h3><span lang="es">Trío</span><span lang="en">Trio</span></h3><p lang="es">El formato clásico del jazz, con contrabajo.</p><p lang="en">The classic jazz format, with double bass.</p></div>
-      <div><span class="n">4</span><h3><span lang="es">Cuarteto</span><span lang="en">Quartet</span></h3><p lang="es">Trío más saxo o vientos invitados, para la cena y el baile.</p><p lang="en">Trio plus sax or guest horns, for dinner and dancing.</p></div>
-    </div>
-    <p class="fnote" lang="es">Todos los formatos incluyen sonido profesional, ingeniero de audio, monitoreo in-ear e iluminación de piso. Cada propuesta se ajusta al espacio y a los momentos clave del evento: ceremonia, cóctel y cena. <a href="#contacto">Pídenos una cotización</a>.</p>
-    <p class="fnote" lang="en">Every format includes professional sound, an audio engineer, in-ear monitoring and floor lighting. Each proposal is tailored to the venue and the key moments of the event: ceremony, cocktail hour and dinner. <a href="#contacto">Ask us for a quote</a>.</p>
+    <p class="kick">Másha Trio · cover versions</p>
+    <h2>New Trio Sessions</h2>
+    <div class="tgrid"><figure class="tv"><video controls playsinline preload="none" poster="video/too-marvelous.jpg"><source src="video/too-marvelous.mp4" type="video/mp4"></video><figcaption>Too Marvelous For Words<small>Richard A. Whiting &amp; Johnny Mercer</small></figcaption></figure><figure class="tv"><video controls playsinline preload="none" poster="video/agua-de-beber.jpg"><source src="video/agua-de-beber.mp4" type="video/mp4"></video><figcaption>Água de Beber<small>Antônio Carlos Jobim &amp; Vinicius de Moraes</small></figcaption></figure><figure class="tv"><video controls playsinline preload="none" poster="video/east-of-the-sun.jpg"><source src="video/east-of-the-sun.mp4" type="video/mp4"></video><figcaption>East Of The Sun<small>Brooks Bowman</small></figcaption></figure><figure class="tv"><video controls playsinline preload="none" poster="video/night-and-day.jpg"><source src="video/night-and-day.mp4" type="video/mp4"></video><figcaption>Night And Day<small>Cole Porter</small></figcaption></figure></div>
   </div>
 </section>
 
@@ -279,16 +297,6 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;pa
   </div>
 </section>
 
-<section class="venues">
-  <div class="in">
-    <p class="kick"><span lang="es">Dónde nos escucharon</span><span lang="en">Where you’ve heard us</span></p>
-    <h2><span lang="es">Hoteles, restaurantes y festivales de la región.</span><span lang="en">Hotels, restaurants and festivals across the region.</span></h2>
-    <div class="vlist">
-      <span>Four Seasons</span><span>El Ganzo</span><span>Flamboyant</span><span>Violeta Wine Bar</span><span>La Copa</span><span>Flora Farms</span><span>Penca</span><span>dūm</span><span>Jazz Week Festival <small>SJD</small></span><span><span lang="es">Festival de Jazz de Todos Santos</span><span lang="en">Todos Santos Jazz Festival</span></span>
-    </div>
-  </div>
-</section>
-
 <section class="gal" id="galeria">
   <div class="in">
     <div class="ghead">
@@ -296,6 +304,10 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;pa
       <div class="arrows"><button id="prev" aria-label="Anterior">←</button><button id="next" aria-label="Siguiente">→</button></div>
     </div>
     <div class="strip" id="strip" tabindex="0">
+      <img src="img/trio-sofa.jpg" alt="Másha Trio" loading="lazy">
+      <img src="img/sharon-piano.jpg" alt="Sharon Itoi al piano" loading="lazy">
+      <img src="img/ivan-violeta.jpg" alt="Iván Lee en contrabajo" loading="lazy">
+      <img src="img/mariano-violeta.jpg" alt="Mariano Refojos en batería" loading="lazy">
       <img src="img/fs-noche.jpg" alt="Másha Trio de noche en Four Seasons" loading="lazy">
       <img src="img/fs-bn.jpg" alt="Másha Trio en Four Seasons, blanco y negro" loading="lazy">
       <img src="img/fs-sharon.jpg" alt="Sharon Itoi al piano junto a la alberca" loading="lazy">
@@ -316,21 +328,86 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;pa
   </div>
 </section>
 
-<section class="trio" id="trio">
+<section class="videos" id="fourseasons">
   <div class="in">
-    <p class="kick">Másha Trio · cover versions</p>
-    <h2>New Trio Sessions</h2>
-    <div class="tgrid"><figure class="tv"><video controls playsinline preload="none" poster="video/too-marvelous.jpg"><source src="video/too-marvelous.mp4" type="video/mp4"></video><figcaption>Too Marvelous For Words<small>Richard A. Whiting &amp; Johnny Mercer</small></figcaption></figure><figure class="tv"><video controls playsinline preload="none" poster="video/agua-de-beber.jpg"><source src="video/agua-de-beber.mp4" type="video/mp4"></video><figcaption>Água de Beber<small>Antônio Carlos Jobim &amp; Vinicius de Moraes</small></figcaption></figure><figure class="tv"><video controls playsinline preload="none" poster="video/east-of-the-sun.jpg"><source src="video/east-of-the-sun.mp4" type="video/mp4"></video><figcaption>East Of The Sun<small>Brooks Bowman</small></figcaption></figure><figure class="tv"><video controls playsinline preload="none" poster="video/night-and-day.jpg"><source src="video/night-and-day.mp4" type="video/mp4"></video><figcaption>Night And Day<small>Cole Porter</small></figcaption></figure></div>
+    <p class="kick"><span lang="es">Evento</span><span lang="en">Event</span></p>
+    <h2>Four Seasons Los Cabos 2026</h2>
+    <figure class="promo"><video controls playsinline preload="none" poster="video/four-seasons-promo.jpg"><source src="video/four-seasons-promo.mp4" type="video/mp4"></video></figure>
   </div>
 </section>
 
-<section class="videos" id="videos">
+<section class="live" id="envivo">
   <div class="in">
-    <p class="kick">Videos</p>
-    <h2><span lang="es">Four Seasons Los Cabos 2026.</span><span lang="en">Four Seasons Los Cabos 2026.</span></h2>
-    <figure class="promo"><video controls playsinline preload="none" poster="video/four-seasons-promo.jpg"><source src="video/four-seasons-promo.mp4" type="video/mp4"></video></figure>
-    <div class="tgrid six"><figure class="tv"><video controls playsinline preload="none" poster="video/duo-medley.jpg"><source src="video/duo-medley.mp4" type="video/mp4"></video><figcaption>Caravan / Take Five / Just The Two Of Us<small>Másha Duet</small></figcaption></figure><figure class="tv"><video controls playsinline preload="none" poster="video/fly-me-to-the-moon.jpg"><source src="video/fly-me-to-the-moon.mp4" type="video/mp4"></video><figcaption>Fly Me To The Moon<small>Bart Howard</small></figcaption></figure><figure class="tv"><video controls playsinline preload="none" poster="video/moonglow.jpg"><source src="video/moonglow.mp4" type="video/mp4"></video><figcaption>Moonglow<small>Hudson, DeLange &amp; Mills</small></figcaption></figure><figure class="tv"><video controls playsinline preload="none" poster="video/moanin.jpg"><source src="video/moanin.mp4" type="video/mp4"></video><figcaption>Moanin’<small>Bobby Timmons</small></figcaption></figure><figure class="tv"><video controls playsinline preload="none" poster="video/equinox.jpg"><source src="video/equinox.mp4" type="video/mp4"></video><figcaption>Equinox<small>John Coltrane</small></figcaption></figure><figure class="tv"><video controls playsinline preload="none" poster="video/crazy-race.jpg"><source src="video/crazy-race.mp4" type="video/mp4"></video><figcaption>Crazy Race<small>Másha Trio · live</small></figcaption></figure></div>
+    <p class="kick"><span lang="es">En vivo</span><span lang="en">Live</span></p>
+    <h2><span lang="es">Másha en vivo.</span><span lang="en">Másha live.</span></h2>
+    <div class="tgrid"><figure class="tv"><video controls playsinline preload="none" poster="video/fly-me-to-the-moon.jpg"><source src="video/fly-me-to-the-moon.mp4" type="video/mp4"></video><figcaption>Fly Me To The Moon<small>Bart Howard</small></figcaption></figure><figure class="tv"><video controls playsinline preload="none" poster="video/moonglow.jpg"><source src="video/moonglow.mp4" type="video/mp4"></video><figcaption>Moonglow<small>Hudson, DeLange &amp; Mills</small></figcaption></figure><figure class="tv"><video controls playsinline preload="none" poster="video/moanin.jpg"><source src="video/moanin.mp4" type="video/mp4"></video><figcaption>Moanin’<small>Bobby Timmons</small></figcaption></figure><figure class="tv"><video controls playsinline preload="none" poster="video/equinox.jpg"><source src="video/equinox.mp4" type="video/mp4"></video><figcaption>Equinox<small>John Coltrane</small></figcaption></figure><figure class="tv"><video controls playsinline preload="none" poster="video/crazy-race.jpg"><source src="video/crazy-race.mp4" type="video/mp4"></video><figcaption>Crazy Race<small>Másha Trio · live</small></figcaption></figure><figure class="tv"><video controls playsinline preload="none" poster="video/feel-like-makin-love.jpg"><source src="video/feel-like-makin-love.mp4" type="video/mp4"></video><figcaption>Feel Like Makin’ Love<small>Eugene McDaniels</small></figcaption></figure><figure class="tv"><video controls playsinline preload="none" poster="video/how-deep-is-your-love.jpg"><source src="video/how-deep-is-your-love.mp4" type="video/mp4"></video><figcaption>How Deep Is Your Love<small>Bee Gees</small></figcaption></figure><figure class="tv"><video controls playsinline preload="none" poster="video/piel-canela.jpg"><source src="video/piel-canela.mp4" type="video/mp4"></video><figcaption>Piel Canela<small>Bobby Capó</small></figcaption></figure></div>
     <p class="more"><a href="https://www.youtube.com/@mashamusic.proyect/videos"><span lang="es">Más videos en YouTube</span><span lang="en">More videos on YouTube</span> →</a></p>
+  </div>
+</section>
+
+<section class="duo" id="duo">
+  <div class="in">
+    <div>
+      <p class="kick">Másha Duet</p>
+      <h2><span lang="es">El dúo: piano, voz y batería.</span><span lang="en">The duo: piano, vocals and drums.</span></h2>
+      <p lang="es">Sharon Itoi y Mariano Refojos en formato íntimo, ideal para ceremonias, cócteles y cenas. Un medley de Caravan, Take Five y Just The Two Of Us.</p>
+      <p lang="en">Sharon Itoi and Mariano Refojos in an intimate format, ideal for ceremonies, cocktails and dinners. A medley of Caravan, Take Five and Just The Two Of Us.</p>
+    </div>
+    <figure class="tv"><video controls playsinline preload="none" poster="video/duo-medley.jpg"><source src="video/duo-medley.mp4" type="video/mp4"></video><figcaption>Caravan / Take Five / Just The Two Of Us<small>Másha Duet</small></figcaption></figure>
+  </div>
+</section>
+
+<section class="venues">
+  <div class="in">
+    <p class="kick"><span lang="es">Dónde nos escucharon</span><span lang="en">Where you’ve heard us</span></p>
+    <h2><span lang="es">Hoteles, restaurantes y festivales de la región.</span><span lang="en">Hotels, restaurants and festivals across the region.</span></h2>
+    <div class="vlist">
+      <span>Four Seasons</span><span>El Ganzo</span><span>Flamboyant</span><span>Violeta Wine Bar</span><span>La Copa</span><span>Flora Farms</span><span>Penca</span><span>dūm</span><span>San José Jazz Weekend</span><span>Portfolio Jazz Festival <small>Todos Santos</small></span>
+    </div>
+  </div>
+</section>
+
+<section class="res" id="residencia">
+  <div class="in">
+    <div class="rhead">
+      <p class="kick"><span lang="es">Residencia</span><span lang="en">Residency</span></p>
+      <h2>Sunday Night Jazz Sessions</h2>
+      <p class="when"><span lang="es">Todos los domingos · 7:30 PM</span><span lang="en">Every Sunday · 7:30 PM</span></p>
+      <p class="where2">Violeta Wine Bar &amp; Shop · Todos Santos</p>
+      <p lang="es">Másha <em>trio</em> con un invitado especial cada semana.</p><p lang="en">Másha <em>trio</em> with a special guest every week.</p>
+    </div>
+    <div class="flyers">
+      <img src="img/flyer-trio.jpg" alt="Flyer Másha Trio en Violeta" loading="lazy">
+      <img src="img/flyer-monky.jpg" alt="Flyer con Monky, saxo, en Violeta" loading="lazy">
+      <img src="img/flyer-guayo.jpg" alt="Flyer con Guayo Méndez en Violeta" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<section class="fest" id="festivales">
+  <div class="in">
+    <p class="kick"><span lang="es">Festivales</span><span lang="en">Festivals</span></p>
+    <h2><span lang="es">En los festivales de jazz de la región.</span><span lang="en">At the region’s jazz festivals.</span></h2>
+    <div class="fgrid2">
+      <figure><img src="img/fest-sjd-2026.jpg" alt="Afiche San José Jazz Weekend 2026" loading="lazy"><figcaption>San José Jazz Weekend<small><span lang="es">XII edición · 22 y 23 de mayo de 2026 · San José del Cabo</span><span lang="en">12th edition · May 22–23, 2026 · San José del Cabo</span></small></figcaption></figure>
+      <figure><img src="img/fest-sjd-jam.jpg" alt="Afiche Jam Session post festival con Másha Quartet" loading="lazy"><figcaption><span lang="es">Jam Session post festival</span><span lang="en">Post-festival Jam Session</span><small><span lang="es">Anfitriones: Másha Quartet · 23 de mayo · Plaza del Pescador</span><span lang="en">Hosted by Másha Quartet · May 23 · Plaza del Pescador</span></small></figcaption></figure>
+      <figure><img src="img/fest-todos-santos.jpg" alt="Afiche Portfolio Jazz Festival Todos Santos" loading="lazy"><figcaption>Portfolio Jazz Festival<small><span lang="es">Todos Santos · Sharon Itoi Quartet · 28 al 30 de noviembre</span><span lang="en">Todos Santos · Sharon Itoi Quartet · November 28–30</span></small></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="formats" id="formatos">
+  <div class="in">
+    <p class="kick"><span lang="es">Formatos</span><span lang="en">Formats</span></p>
+    <h2><span lang="es">Del solista al cuarteto, a la medida del momento.</span><span lang="en">From solo to quartet, sized to the moment.</span></h2>
+    <div class="fgrid">
+      <div><span class="n">1</span><h3><span lang="es">Solista</span><span lang="en">Solo</span></h3><p lang="es">Piano y voz para ceremonias íntimas y cócteles.</p><p lang="en">Piano and vocals for intimate ceremonies and cocktails.</p></div>
+      <div><span class="n">2</span><h3><span lang="es">Dúo</span><span lang="en">Duo</span></h3><p lang="es">Piano, voz y batería: elegante y con pulso.</p><p lang="en">Piano, vocals and drums: elegant, with a pulse.</p></div>
+      <div><span class="n">3</span><h3><span lang="es">Trío</span><span lang="en">Trio</span></h3><p lang="es">El formato clásico del jazz, con contrabajo.</p><p lang="en">The classic jazz format, with double bass.</p></div>
+      <div><span class="n">4</span><h3><span lang="es">Cuarteto</span><span lang="en">Quartet</span></h3><p lang="es">Trío más saxo o vientos invitados, para la cena y el baile.</p><p lang="en">Trio plus sax or guest horns, for dinner and dancing.</p></div>
+    </div>
+    <p class="fnote" lang="es">Todos los formatos incluyen sonido profesional, ingeniero de audio, monitoreo in-ear e iluminación de piso. Cada propuesta se ajusta al espacio y a los momentos clave del evento: ceremonia, cóctel y cena. <a href="#contacto">Pídenos una cotización</a>.</p>
+    <p class="fnote" lang="en">Every format includes professional sound, an audio engineer, in-ear monitoring and floor lighting. Each proposal is tailored to the venue and the key moments of the event: ceremony, cocktail hour and dinner. <a href="#contacto">Ask us for a quote</a>.</p>
   </div>
 </section>
 
