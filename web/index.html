@@ -152,13 +152,23 @@ section{padding-block:clamp(72px,10vw,128px)}
 .res .where2{font-size:16px;letter-spacing:.04em;margin:0 0 18px}
 .res em{color:#b8a2c6;font-style:normal}
 .res p{color:#cfccc3}
-.flyers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.flyers{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;grid-column:1/-1}
+@media(max-width:900px){.flyers{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){.flyers{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .flyers img{width:100%;aspect-ratio:4/5;object-fit:cover;border:1px solid #2f2d29}
 @media(max-width:820px){.res .in{grid-template-columns:minmax(0,1fr)}}
 .fest .fgrid2{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:40px}
 .fest figure{margin:0}.fest img{width:100%;aspect-ratio:4/5;object-fit:cover;background:#ddd}
 .fest figcaption{font-family:var(--display);font-size:20px;margin-top:12px;line-height:1.25}
 .fest small{display:block;font-family:var(--body);font-size:14px;color:var(--muted);margin-top:4px}
+.ytq{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:28px}
+.ytq h3{grid-column:1/-1;font-family:'Libre Baskerville',serif;font-weight:400;font-size:clamp(20px,2.4vw,26px);margin:30px 0 0}
+.ytq h3 small{display:block;font-family:Jost,sans-serif;font-size:12px;letter-spacing:.18em;text-transform:uppercase;opacity:.6;margin-top:8px}
+.yt{position:relative;display:block;width:100%;aspect-ratio:16/9;background:#111 center/cover no-repeat;border:0;padding:0;cursor:pointer}
+.yt::after{content:"";position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:rgba(0,0,0,.6) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 7l8 5-8 5z' fill='%23fff'/%3E%3C/svg%3E") center/34px no-repeat}
+.yt iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.ytq figcaption{margin-top:10px}.ytq figcaption small{display:block;opacity:.6;font-size:13px}
+@media(max-width:820px){.ytq{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:820px){.fest .fgrid2{grid-template-columns:minmax(0,1fr)}.fest img{aspect-ratio:auto}}
 /* videos */
 .videos{background:var(--deep);color:#EDEBE4}
@@ -304,25 +314,19 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;pa
       <div class="arrows"><button id="prev" aria-label="Anterior">←</button><button id="next" aria-label="Siguiente">→</button></div>
     </div>
     <div class="strip" id="strip" tabindex="0">
-      <img src="img/trio-sofa.jpg" alt="Másha Trio" loading="lazy">
-      <img src="img/sharon-piano.jpg" alt="Sharon Itoi al piano" loading="lazy">
+      <img src="img/fs-sharon.jpg" alt="Sharon Itoi al piano junto a la alberca" loading="lazy">
       <img src="img/ivan-violeta.jpg" alt="Iván Lee en contrabajo" loading="lazy">
       <img src="img/mariano-violeta.jpg" alt="Mariano Refojos en batería" loading="lazy">
       <img src="img/fs-noche.jpg" alt="Másha Trio de noche en Four Seasons" loading="lazy">
       <img src="img/fs-bn.jpg" alt="Másha Trio en Four Seasons, blanco y negro" loading="lazy">
-      <img src="img/fs-sharon.jpg" alt="Sharon Itoi al piano junto a la alberca" loading="lazy">
       <img src="img/fs-ivan.jpg" alt="Iván Lee en contrabajo al atardecer" loading="lazy">
       <img src="img/fs-mariano.jpg" alt="Mariano Refojos en batería" loading="lazy">
-      <img src="img/fs-pool-stage.jpg" alt="Escenario junto a la alberca en Four Seasons" loading="lazy">
       <img src="img/fs-sharon-noche.jpg" alt="Sharon Itoi cantando de noche" loading="lazy">
       <img src="img/fs-mariano-mar.jpg" alt="Mariano Refojos frente al mar" loading="lazy">
       <img src="img/fs-escenario-noche.jpg" alt="El trío de noche con luces verdes" loading="lazy">
-      <img src="img/fs-ivan-alberca.jpg" alt="Iván Lee junto a la alberca" loading="lazy">
-      <img src="img/fs-mariano-noche.jpg" alt="Mariano Refojos de noche" loading="lazy">
-      <img src="img/trio-color.jpg" alt="Trío en Violeta Wine Bar" loading="lazy">
+      <img src="img/trio-color.jpg" alt="Trío en Violeta Wine Bar" style="object-position:12% 50%" loading="lazy">
       <img src="img/quartet.jpg" alt="Másha Quartet en El Ganzo" loading="lazy">
       <img src="img/trio-stage.jpg" alt="Trío en vivo" loading="lazy">
-      <img src="img/hero.jpg" alt="Trío en blanco y negro" loading="lazy">
       <img src="img/duo-vivo.jpg" alt="Másha Dueto en vivo" loading="lazy">
     </div>
   </div>
@@ -340,7 +344,7 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;pa
   <div class="in">
     <p class="kick"><span lang="es">En vivo</span><span lang="en">Live</span></p>
     <h2><span lang="es">Másha en vivo.</span><span lang="en">Másha live.</span></h2>
-    <div class="tgrid"><figure class="tv"><video controls playsinline preload="none" poster="video/fly-me-to-the-moon.jpg"><source src="video/fly-me-to-the-moon.mp4" type="video/mp4"></video><figcaption>Fly Me To The Moon<small>Bart Howard</small></figcaption></figure><figure class="tv"><video controls playsinline preload="none" poster="video/moonglow.jpg"><source src="video/moonglow.mp4" type="video/mp4"></video><figcaption>Moonglow<small>Hudson, DeLange &amp; Mills</small></figcaption></figure><figure class="tv"><video controls playsinline preload="none" poster="video/moanin.jpg"><source src="video/moanin.mp4" type="video/mp4"></video><figcaption>Moanin’<small>Bobby Timmons</small></figcaption></figure><figure class="tv"><video controls playsinline preload="none" poster="video/equinox.jpg"><source src="video/equinox.mp4" type="video/mp4"></video><figcaption>Equinox<small>John Coltrane</small></figcaption></figure><figure class="tv"><video controls playsinline preload="none" poster="video/crazy-race.jpg"><source src="video/crazy-race.mp4" type="video/mp4"></video><figcaption>Crazy Race<small>Másha Trio · live</small></figcaption></figure><figure class="tv"><video controls playsinline preload="none" poster="video/feel-like-makin-love.jpg"><source src="video/feel-like-makin-love.mp4" type="video/mp4"></video><figcaption>Feel Like Makin’ Love<small>Eugene McDaniels</small></figcaption></figure><figure class="tv"><video controls playsinline preload="none" poster="video/how-deep-is-your-love.jpg"><source src="video/how-deep-is-your-love.mp4" type="video/mp4"></video><figcaption>How Deep Is Your Love<small>Bee Gees</small></figcaption></figure><figure class="tv"><video controls playsinline preload="none" poster="video/piel-canela.jpg"><source src="video/piel-canela.mp4" type="video/mp4"></video><figcaption>Piel Canela<small>Bobby Capó</small></figcaption></figure></div>
+    <div class="tgrid"><figure class="tv"><video controls playsinline preload="none" poster="video/fly-me-to-the-moon.jpg"><source src="video/fly-me-to-the-moon.mp4" type="video/mp4"></video><figcaption>Fly Me To The Moon<small>Bart Howard</small></figcaption></figure><figure class="tv"><video controls playsinline preload="none" poster="video/moonglow.jpg"><source src="video/moonglow.mp4" type="video/mp4"></video><figcaption>Moonglow<small>Hudson, DeLange &amp; Mills</small></figcaption></figure><figure class="tv"><video controls playsinline preload="none" poster="video/moanin.jpg"><source src="video/moanin.mp4" type="video/mp4"></video><figcaption>Moanin’<small>Bobby Timmons</small></figcaption></figure><figure class="tv"><video controls playsinline preload="none" poster="video/equinox.jpg"><source src="video/equinox.mp4" type="video/mp4"></video><figcaption>Equinox<small>John Coltrane</small></figcaption></figure><figure class="tv"><video controls playsinline preload="none" poster="video/crazy-race.jpg"><source src="video/crazy-race.mp4" type="video/mp4"></video><figcaption>Crazy Race<small>Másha Trio · live</small></figcaption></figure></div>
     <p class="more"><a href="https://www.youtube.com/@mashamusic.proyect/videos"><span lang="es">Más videos en YouTube</span><span lang="en">More videos on YouTube</span> →</a></p>
   </div>
 </section>
@@ -380,6 +384,8 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;pa
       <img src="img/flyer-trio.jpg" alt="Flyer Másha Trio en Violeta" loading="lazy">
       <img src="img/flyer-monky.jpg" alt="Flyer con Monky, saxo, en Violeta" loading="lazy">
       <img src="img/flyer-guayo.jpg" alt="Flyer con Guayo Méndez en Violeta" loading="lazy">
+      <img src="img/flyer-cantoni.jpg" alt="Flyer con David Cantoni, saxo, en Violeta" loading="lazy">
+      <img src="img/flyer-parris.jpg" alt="Flyer con Parris Fleming, trompeta, en Violeta" loading="lazy">
     </div>
   </div>
 </section>
@@ -392,6 +398,10 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;pa
       <figure><img src="img/fest-sjd-2026.jpg" alt="Afiche San José Jazz Weekend 2026" loading="lazy"><figcaption>San José Jazz Weekend<small><span lang="es">XII edición · 22 y 23 de mayo de 2026 · San José del Cabo</span><span lang="en">12th edition · May 22–23, 2026 · San José del Cabo</span></small></figcaption></figure>
       <figure><img src="img/fest-sjd-jam.jpg" alt="Afiche Jam Session post festival con Másha Quartet" loading="lazy"><figcaption><span lang="es">Jam Session post festival</span><span lang="en">Post-festival Jam Session</span><small><span lang="es">Anfitriones: Másha Quartet · 23 de mayo · Plaza del Pescador</span><span lang="en">Hosted by Másha Quartet · May 23 · Plaza del Pescador</span></small></figcaption></figure>
       <figure><img src="img/fest-todos-santos.jpg" alt="Afiche Portfolio Jazz Festival Todos Santos" loading="lazy"><figcaption>Portfolio Jazz Festival<small><span lang="es">Todos Santos · Sharon Itoi Quartet · 28 al 30 de noviembre</span><span lang="en">Todos Santos · Sharon Itoi Quartet · November 28–30</span></small></figcaption></figure>
+    </div>
+    <div class="ytq">
+      <h3><span lang="es">Másha Quartet en vivo en festival</span><span lang="en">Másha Quartet live at a festival</span><small><span lang="es">Festival Internacional de Jazz · Oystera, Todos Santos · nov 2025</span><span lang="en">International Jazz Festival · Oystera, Todos Santos · Nov 2025</span></small></h3>
+      <figure><button class="yt" data-id="gK9kCzSM-bw" style="background-image:url(https://i.ytimg.com/vi/gK9kCzSM-bw/hqdefault.jpg)" aria-label="Ver video: Black Nile"></button><figcaption>Black Nile<small>Wayne Shorter</small></figcaption></figure><figure><button class="yt" data-id="an0lDxdq1RI" style="background-image:url(https://i.ytimg.com/vi/an0lDxdq1RI/hqdefault.jpg)" aria-label="Ver video: Moonglow"></button><figcaption>Moonglow<small>Hudson, DeLange &amp; Mills</small></figcaption></figure><figure><button class="yt" data-id="CpAV8EickJc" style="background-image:url(https://i.ytimg.com/vi/CpAV8EickJc/hqdefault.jpg)" aria-label="Ver video: Question And Answer"></button><figcaption>Question And Answer<small>Pat Metheny</small></figcaption></figure>
     </div>
   </div>
 </section>
@@ -476,6 +486,7 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;pa
   document.getElementById('q-mail').addEventListener('click',()=>{const m=msg();if(m)location.href='mailto:mashamusicinfo@gmail.com?subject='+encodeURIComponent(m.subj)+'&body='+encodeURIComponent(m.body)});
   document.getElementById('q-wa').addEventListener('click',()=>{const m=msg();if(m)window.open('https://wa.me/526241821519?text='+encodeURIComponent(m.body),'_blank','noopener')});
 }
+document.querySelectorAll('.yt').forEach(b=>b.addEventListener('click',()=>{const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+b.dataset.id+'?autoplay=1&rel=0';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.title=b.getAttribute('aria-label');b.appendChild(f);b.style.cursor='default'},{once:true}));
 </script>
 <a class="fab" href="https://wa.me/526241821519" aria-label="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.2-4A8 8 0 1 1 8.3 19z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9.2 8.3c.3-.5.8-.4 1 0l.7 1.5c.1.3 0 .6-.2.8l-.5.5c.5 1.1 1.4 2 2.6 2.6l.5-.5c.2-.2.5-.3.8-.2l1.5.7c.4.2.5.7 0 1-.8.7-1.8.9-2.8.4a8.4 8.4 0 0 1-4-4c-.5-1-.3-2 .4-2.8z" fill="currentColor"/></svg></a>
 </body>
