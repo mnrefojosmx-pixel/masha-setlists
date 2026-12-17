@@ -48,27 +48,33 @@ nav .links a:hover{opacity:1;text-decoration:underline;text-underline-offset:5px
 button:focus-visible,a:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
 @media(max-width:820px){nav .links{display:none}}
 
-/* hero */
-.hero{position:relative;min-height:min(100svh,920px);display:grid;align-items:end;background:var(--deep) url(img/fs-pool-trio.jpg) center 60%/cover;color:#F4F3EF}
-.kb{position:absolute;inset:0;overflow:hidden}
-.kb i{position:absolute;inset:0;background:center 60%/cover;opacity:0;animation:kb 21s infinite}
-.kb i:nth-child(1){opacity:1;animation-name:kb1}
-.kb i:nth-child(2){animation-delay:7s}.kb i:nth-child(3){animation-delay:14s}
-@keyframes kb{0%{opacity:0;transform:scale(1.02)}6%{opacity:1}33%{opacity:1}40%{opacity:0;transform:scale(1.12)}100%{opacity:0}}
-@keyframes kb1{0%{opacity:1;transform:scale(1.02)}33%{opacity:1}40%{opacity:0;transform:scale(1.12)}94%{opacity:0;transform:scale(1.02)}100%{opacity:1}}
-.kb em{position:absolute;right:max(20px,4vw);bottom:28px;z-index:3;font-style:normal;font-size:13px;letter-spacing:.04em;color:#e6e3da;background:rgba(20,19,17,.45);padding:6px 12px}
-@media(max-width:600px){.kb em{bottom:auto;top:72px;right:16px;font-size:12px}}
-@media(prefers-reduced-motion:reduce){.kb i{animation:none}.kb i:not(:first-child){display:none}}
-.hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(20,19,17,.6) 0%,rgba(20,19,17,0) 55%),linear-gradient(180deg,rgba(20,19,17,.5) 0%,rgba(20,19,17,0) 30%,rgba(20,19,17,.25) 55%,rgba(20,19,17,.88) 100%)}
-.hero .in{position:relative;z-index:2;width:100%;padding-block:120px 64px;display:grid;gap:22px}
-.hero img.mark{width:clamp(84px,12vw,128px);filter:invert(1)}
-.hero h1{font-size:clamp(44px,7.5vw,84px);letter-spacing:-.01em}
-.hero p.lead{font-family:var(--display);font-style:italic;font-size:clamp(18px,2.4vw,24px);max-width:34ch;margin:0;color:#e6e3da}
-.hero .where{font-size:14px;color:#cfccc3;margin:0}
-.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:6px}
+/* hero (minimal) */
+.hero{position:relative;min-height:min(100svh,940px);display:grid;place-items:center;background:var(--bg);color:var(--ink);text-align:center}
+.hero .in{width:100%;padding-block:110px 40px;display:grid;justify-items:center;gap:20px}
+.hero img.mark{width:clamp(150px,22vw,230px);margin-bottom:10px;animation:rise 1.4s ease both}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .hero img.mark{filter:invert(1)}}
+:root[data-theme=dark] .hero img.mark{filter:invert(1)}
+.hero h1{font-size:clamp(34px,5vw,54px);letter-spacing:.01em;animation:rise 1.4s .15s ease both}
+.hero .rule{width:44px;height:1px;background:currentColor;opacity:.35}
+.hero p.lead{font-family:var(--display);font-style:italic;font-size:clamp(17px,2vw,21px);max-width:36ch;margin:0;color:var(--soft)}
+.hero .where{font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--muted);margin:0}
+.hero .soc{justify-content:center}
+.hero .soc a{width:40px;height:40px;opacity:.7}
+.hero .soc a:hover{opacity:1}
+.hero .idx{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 26px;margin-top:34px;padding-top:26px;border-top:1px solid var(--line);font-size:12px;letter-spacing:.2em;text-transform:uppercase}
+.hero .idx a{text-decoration:none;color:var(--muted);transition:color .2s}
+.hero .idx a:hover{color:var(--ink)}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.hero img.mark,.hero h1{animation:none}}
+nav:not(.solid){color:var(--ink)}
+nav:not(.solid) .brand,nav:not(.solid) .links{visibility:hidden}
+.cta{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:6px}
 .btn{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border:1px solid currentColor;text-decoration:none;font-size:15px;letter-spacing:.02em;transition:background .2s,color .2s}
 .btn.fill{background:#F4F3EF;color:#141311;border-color:#F4F3EF}
 .btn:hover{background:#F4F3EF;color:#141311}
+.hero .btn{font-size:13px;letter-spacing:.14em;text-transform:uppercase;min-height:46px}
+.hero .btn.fill{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.hero .btn:hover{background:var(--ink);color:var(--bg)}
 
 section{padding-block:clamp(72px,10vw,128px)}
 .kick{font-size:14px;color:var(--muted);margin:0 0 14px}
@@ -137,7 +143,7 @@ section{padding-block:clamp(72px,10vw,128px)}
 @media(max-width:1000px){.tgrid.six{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:520px){.tgrid.six{grid-template-columns:repeat(2,minmax(0,1fr))}}
 /* new sections */
-.live .tgrid{grid-template-columns:repeat(4,minmax(0,1fr))}
+.live .tgrid{grid-template-columns:repeat(3,minmax(0,1fr))}
 @media(max-width:900px){.live .tgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .duo{background:#EDEBE4;color:#1E1D19}
 .duo .in{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(32px,6vw,88px);align-items:center}
@@ -151,24 +157,16 @@ section{padding-block:clamp(72px,10vw,128px)}
 .res .when{font-family:var(--display);font-size:24px;margin:22px 0 4px;color:#b8a2c6}
 .res .where2{font-size:16px;letter-spacing:.04em;margin:0 0 18px}
 .res em{color:#b8a2c6;font-style:normal}
+.res .guests{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#b8a2c6;margin-top:26px;line-height:1.9}
+.res .guests b{font-weight:400;letter-spacing:.06em;text-transform:none;font-size:15px;color:#cfccc3}
 .res p{color:#cfccc3}
-.flyers{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;grid-column:1/-1}
-@media(max-width:900px){.flyers{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:600px){.flyers{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.flyers{display:grid;grid-template-columns:minmax(0,1fr);max-width:440px;justify-self:center;width:100%}
 .flyers img{width:100%;aspect-ratio:4/5;object-fit:cover;border:1px solid #2f2d29}
 @media(max-width:820px){.res .in{grid-template-columns:minmax(0,1fr)}}
 .fest .fgrid2{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:40px}
 .fest figure{margin:0}.fest img{width:100%;aspect-ratio:4/5;object-fit:cover;background:#ddd}
 .fest figcaption{font-family:var(--display);font-size:20px;margin-top:12px;line-height:1.25}
 .fest small{display:block;font-family:var(--body);font-size:14px;color:var(--muted);margin-top:4px}
-.ytq{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:28px}
-.ytq h3{grid-column:1/-1;font-family:'Libre Baskerville',serif;font-weight:400;font-size:clamp(20px,2.4vw,26px);margin:30px 0 0}
-.ytq h3 small{display:block;font-family:Jost,sans-serif;font-size:12px;letter-spacing:.18em;text-transform:uppercase;opacity:.6;margin-top:8px}
-.yt{position:relative;display:block;width:100%;aspect-ratio:16/9;background:#111 center/cover no-repeat;border:0;padding:0;cursor:pointer}
-.yt::after{content:"";position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:rgba(0,0,0,.6) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 7l8 5-8 5z' fill='%23fff'/%3E%3C/svg%3E") center/34px no-repeat}
-.yt iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.ytq figcaption{margin-top:10px}.ytq figcaption small{display:block;opacity:.6;font-size:13px}
-@media(max-width:820px){.ytq{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:820px){.fest .fgrid2{grid-template-columns:minmax(0,1fr)}.fest img{aspect-ratio:auto}}
 /* videos */
 .videos{background:var(--deep);color:#EDEBE4}
@@ -243,10 +241,10 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;pa
 </nav>
 
 <header class="hero" id="top">
-  <div class="kb"><i style="background-image:url(img/fs-pool-trio.jpg)"><em><span lang="es">Evento · Four Seasons Los Cabos 2026</span><span lang="en">Event · Four Seasons Los Cabos 2026</span></em></i><i style="background-image:url(img/fs-bn.jpg)"><em><span lang="es">Evento · Four Seasons Los Cabos 2026</span><span lang="en">Event · Four Seasons Los Cabos 2026</span></em></i><i style="background-image:url(img/violeta-trio.jpg)"><em>Violeta Wine Bar · Todos Santos</em></i></div>
   <div class="in">
     <img class="mark" src="img/logo.png" alt="Logo Másha">
     <h1>Másha Music</h1>
+    <span class="rule" aria-hidden="true"></span>
     <p class="lead"><span lang="es">Jazz y música contemporánea para bodas, cenas privadas y eventos.</span><span lang="en">Jazz &amp; contemporary music for weddings, private dinners and events.</span></p>
     <p class="where">San José del Cabo · Cabo San Lucas · Todos Santos</p>
     <div class="cta">
@@ -254,6 +252,16 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;pa
       <a class="btn" href="#repertorio"><span lang="es">Ver repertorio</span><span lang="en">See repertoire</span></a>
     </div>
     <div class="soc"><a href="https://www.instagram.com/masha_music_band/" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor"/></svg></a><a href="https://www.youtube.com/@mashamusic.proyect" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="4" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 9.2v5.6l4.8-2.8z" fill="currentColor"/></svg></a><a href="https://wa.me/526241821519" aria-label="WhatsApp" title="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.2-4A8 8 0 1 1 8.3 19z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9.2 8.3c.3-.5.8-.4 1 0l.7 1.5c.1.3 0 .6-.2.8l-.5.5c.5 1.1 1.4 2 2.6 2.6l.5-.5c.2-.2.5-.3.8-.2l1.5.7c.4.2.5.7 0 1-.8.7-1.8.9-2.8.4a8.4 8.4 0 0 1-4-4c-.5-1-.3-2 .4-2.8z" fill="currentColor"/></svg></a><a href="mailto:mashamusicinfo@gmail.com" aria-label="Email" title="Email"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a><a href="tel:+526241821519" aria-label="Teléfono / Phone" title="Teléfono / Phone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.5h2.6l1.4 4-1.9 1.3a11 11 0 0 0 6.5 6.5l1.3-1.9 4 1.4v2.6a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></a></div>
+    <div class="idx" aria-label="Secciones">
+      <a href="#nosotros"><span lang="es">Nosotros</span><span lang="en">About</span></a>
+      <a href="#trio">Sessions</a>
+      <a href="#repertorio"><span lang="es">Repertorio</span><span lang="en">Repertoire</span></a>
+      <a href="#galeria"><span lang="es">Galería</span><span lang="en">Gallery</span></a>
+      <a href="#fourseasons">Videos</a>
+      <a href="#residencia"><span lang="es">Residencia</span><span lang="en">Residency</span></a>
+      <a href="#festivales"><span lang="es">Festivales</span><span lang="en">Festivals</span></a>
+      <a href="#contacto"><span lang="es">Cotizar</span><span lang="en">Quote</span></a>
+    </div>
   </div>
 </header>
 
@@ -315,6 +323,7 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;pa
     </div>
     <div class="strip" id="strip" tabindex="0">
       <img src="img/fs-sharon.jpg" alt="Sharon Itoi al piano junto a la alberca" loading="lazy">
+      <img src="img/fs-pool-trio.jpg" alt="Másha Trio junto a la alberca del Four Seasons" loading="lazy">
       <img src="img/ivan-violeta.jpg" alt="Iván Lee en contrabajo" loading="lazy">
       <img src="img/mariano-violeta.jpg" alt="Mariano Refojos en batería" loading="lazy">
       <img src="img/fs-noche.jpg" alt="Másha Trio de noche en Four Seasons" loading="lazy">
@@ -324,10 +333,10 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;pa
       <img src="img/fs-sharon-noche.jpg" alt="Sharon Itoi cantando de noche" loading="lazy">
       <img src="img/fs-mariano-mar.jpg" alt="Mariano Refojos frente al mar" loading="lazy">
       <img src="img/fs-escenario-noche.jpg" alt="El trío de noche con luces verdes" loading="lazy">
+      <img src="img/violeta-trio.jpg" alt="Másha Trio en vivo en Violeta Wine Bar" loading="lazy">
       <img src="img/trio-color.jpg" alt="Trío en Violeta Wine Bar" style="object-position:12% 50%" loading="lazy">
       <img src="img/quartet.jpg" alt="Másha Quartet en El Ganzo" loading="lazy">
       <img src="img/trio-stage.jpg" alt="Trío en vivo" loading="lazy">
-      <img src="img/duo-vivo.jpg" alt="Másha Dueto en vivo" loading="lazy">
     </div>
   </div>
 </section>
@@ -344,7 +353,7 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;pa
   <div class="in">
     <p class="kick"><span lang="es">En vivo</span><span lang="en">Live</span></p>
     <h2><span lang="es">Másha en vivo.</span><span lang="en">Másha live.</span></h2>
-    <div class="tgrid"><figure class="tv"><video controls playsinline preload="none" poster="video/fly-me-to-the-moon.jpg"><source src="video/fly-me-to-the-moon.mp4" type="video/mp4"></video><figcaption>Fly Me To The Moon<small>Bart Howard</small></figcaption></figure><figure class="tv"><video controls playsinline preload="none" poster="video/moonglow.jpg"><source src="video/moonglow.mp4" type="video/mp4"></video><figcaption>Moonglow<small>Hudson, DeLange &amp; Mills</small></figcaption></figure><figure class="tv"><video controls playsinline preload="none" poster="video/moanin.jpg"><source src="video/moanin.mp4" type="video/mp4"></video><figcaption>Moanin’<small>Bobby Timmons</small></figcaption></figure><figure class="tv"><video controls playsinline preload="none" poster="video/equinox.jpg"><source src="video/equinox.mp4" type="video/mp4"></video><figcaption>Equinox<small>John Coltrane</small></figcaption></figure><figure class="tv"><video controls playsinline preload="none" poster="video/crazy-race.jpg"><source src="video/crazy-race.mp4" type="video/mp4"></video><figcaption>Crazy Race<small>Másha Trio · live</small></figcaption></figure></div>
+    <div class="tgrid"><figure class="tv"><video controls playsinline preload="none" poster="video/bardo-parris.jpg"><source src="video/bardo-parris.mp4" type="video/mp4"></video><figcaption>Másha Trio feat. Parris Fleming<small><span lang="es">En vivo en Bardo · reel</span><span lang="en">Live at Bardo · reel</span></small></figcaption></figure><figure class="tv"><video controls playsinline preload="none" poster="video/fly-me-to-the-moon.jpg"><source src="video/fly-me-to-the-moon.mp4" type="video/mp4"></video><figcaption>Fly Me To The Moon<small>Bart Howard</small></figcaption></figure><figure class="tv"><video controls playsinline preload="none" poster="video/moonglow.jpg"><source src="video/moonglow.mp4" type="video/mp4"></video><figcaption>Moonglow<small>Hudson, DeLange &amp; Mills</small></figcaption></figure><figure class="tv"><video controls playsinline preload="none" poster="video/moanin.jpg"><source src="video/moanin.mp4" type="video/mp4"></video><figcaption>Moanin’<small>Bobby Timmons</small></figcaption></figure><figure class="tv"><video controls playsinline preload="none" poster="video/equinox.jpg"><source src="video/equinox.mp4" type="video/mp4"></video><figcaption>Equinox<small>John Coltrane</small></figcaption></figure><figure class="tv"><video controls playsinline preload="none" poster="video/crazy-race.jpg"><source src="video/crazy-race.mp4" type="video/mp4"></video><figcaption>Crazy Race<small>Másha Trio · live</small></figcaption></figure></div>
     <p class="more"><a href="https://www.youtube.com/@mashamusic.proyect/videos"><span lang="es">Más videos en YouTube</span><span lang="en">More videos on YouTube</span> →</a></p>
   </div>
 </section>
@@ -379,13 +388,10 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;pa
       <p class="when"><span lang="es">Todos los domingos · 7:30 PM</span><span lang="en">Every Sunday · 7:30 PM</span></p>
       <p class="where2">Violeta Wine Bar &amp; Shop · Todos Santos</p>
       <p lang="es">Másha <em>trio</em> con un invitado especial cada semana.</p><p lang="en">Másha <em>trio</em> with a special guest every week.</p>
+      <p class="guests"><span lang="es">Invitados de la temporada</span><span lang="en">Season guests</span><br><b><span style="white-space:nowrap">Leo Dann</span> · <span style="white-space:nowrap">Parris Fleming</span> · <span style="white-space:nowrap">David Cantoni</span> · <span style="white-space:nowrap">Monky</span> · <span style="white-space:nowrap">Guayo Méndez</span> · <span style="white-space:nowrap">Monse Arias</span> · <span style="white-space:nowrap">Terry Townson</span> · <span style="white-space:nowrap">Howard Clifford</span></b></p>
     </div>
     <div class="flyers">
       <img src="img/flyer-trio.jpg" alt="Flyer Másha Trio en Violeta" loading="lazy">
-      <img src="img/flyer-monky.jpg" alt="Flyer con Monky, saxo, en Violeta" loading="lazy">
-      <img src="img/flyer-guayo.jpg" alt="Flyer con Guayo Méndez en Violeta" loading="lazy">
-      <img src="img/flyer-cantoni.jpg" alt="Flyer con David Cantoni, saxo, en Violeta" loading="lazy">
-      <img src="img/flyer-parris.jpg" alt="Flyer con Parris Fleming, trompeta, en Violeta" loading="lazy">
     </div>
   </div>
 </section>
@@ -398,10 +404,6 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;pa
       <figure><img src="img/fest-sjd-2026.jpg" alt="Afiche San José Jazz Weekend 2026" loading="lazy"><figcaption>San José Jazz Weekend<small><span lang="es">XII edición · 22 y 23 de mayo de 2026 · San José del Cabo</span><span lang="en">12th edition · May 22–23, 2026 · San José del Cabo</span></small></figcaption></figure>
       <figure><img src="img/fest-sjd-jam.jpg" alt="Afiche Jam Session post festival con Másha Quartet" loading="lazy"><figcaption><span lang="es">Jam Session post festival</span><span lang="en">Post-festival Jam Session</span><small><span lang="es">Anfitriones: Másha Quartet · 23 de mayo · Plaza del Pescador</span><span lang="en">Hosted by Másha Quartet · May 23 · Plaza del Pescador</span></small></figcaption></figure>
       <figure><img src="img/fest-todos-santos.jpg" alt="Afiche Portfolio Jazz Festival Todos Santos" loading="lazy"><figcaption>Portfolio Jazz Festival<small><span lang="es">Todos Santos · Sharon Itoi Quartet · 28 al 30 de noviembre</span><span lang="en">Todos Santos · Sharon Itoi Quartet · November 28–30</span></small></figcaption></figure>
-    </div>
-    <div class="ytq">
-      <h3><span lang="es">Másha Quartet en vivo en festival</span><span lang="en">Másha Quartet live at a festival</span><small><span lang="es">Festival Internacional de Jazz · Oystera, Todos Santos · nov 2025</span><span lang="en">International Jazz Festival · Oystera, Todos Santos · Nov 2025</span></small></h3>
-      <figure><button class="yt" data-id="gK9kCzSM-bw" style="background-image:url(https://i.ytimg.com/vi/gK9kCzSM-bw/hqdefault.jpg)" aria-label="Ver video: Black Nile"></button><figcaption>Black Nile<small>Wayne Shorter</small></figcaption></figure><figure><button class="yt" data-id="an0lDxdq1RI" style="background-image:url(https://i.ytimg.com/vi/an0lDxdq1RI/hqdefault.jpg)" aria-label="Ver video: Moonglow"></button><figcaption>Moonglow<small>Hudson, DeLange &amp; Mills</small></figcaption></figure><figure><button class="yt" data-id="CpAV8EickJc" style="background-image:url(https://i.ytimg.com/vi/CpAV8EickJc/hqdefault.jpg)" aria-label="Ver video: Question And Answer"></button><figcaption>Question And Answer<small>Pat Metheny</small></figcaption></figure>
     </div>
   </div>
 </section>
@@ -486,7 +488,6 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;pa
   document.getElementById('q-mail').addEventListener('click',()=>{const m=msg();if(m)location.href='mailto:mashamusicinfo@gmail.com?subject='+encodeURIComponent(m.subj)+'&body='+encodeURIComponent(m.body)});
   document.getElementById('q-wa').addEventListener('click',()=>{const m=msg();if(m)window.open('https://wa.me/526241821519?text='+encodeURIComponent(m.body),'_blank','noopener')});
 }
-document.querySelectorAll('.yt').forEach(b=>b.addEventListener('click',()=>{const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+b.dataset.id+'?autoplay=1&rel=0';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.title=b.getAttribute('aria-label');b.appendChild(f);b.style.cursor='default'},{once:true}));
 </script>
 <a class="fab" href="https://wa.me/526241821519" aria-label="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.2-4A8 8 0 1 1 8.3 19z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9.2 8.3c.3-.5.8-.4 1 0l.7 1.5c.1.3 0 .6-.2.8l-.5.5c.5 1.1 1.4 2 2.6 2.6l.5-.5c.2-.2.5-.3.8-.2l1.5.7c.4.2.5.7 0 1-.8.7-1.8.9-2.8.4a8.4 8.4 0 0 1-4-4c-.5-1-.3-2 .4-2.8z" fill="currentColor"/></svg></a>
 </body>
