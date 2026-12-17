@@ -101,6 +101,14 @@ section{padding-block:clamp(72px,10vw,128px)}
 .fgrid .n{font-family:var(--display);font-size:52px;line-height:1;color:var(--brass)}
 .fgrid h3{margin:14px 0 10px}
 .fgrid p{font-size:15px;color:#bdb9af;margin:0}
+.pkg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:56px;border-top:1px solid #4a4741}
+.pkg div{padding:26px 24px 8px 0;border-right:1px solid #2f2d29}
+.pkg div+div{padding-left:24px}
+.pkg div:last-child{border-right:0}
+.pkg h3{margin:0 0 6px}
+.pkg .who{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--brass);margin:0 0 12px}
+.pkg p{font-size:15px;color:#bdb9af;margin:0}
+@media(max-width:900px){.pkg{grid-template-columns:minmax(0,1fr)}.pkg div{border-right:0;border-bottom:1px solid #2f2d29;padding-left:0!important}}
 .fnote{margin-top:40px;font-size:15px;color:#bdb9af;max-width:70ch}
 .fnote a{color:#EDEBE4}
 @media(max-width:900px){.fgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.fgrid div{border-right:0;border-bottom:1px solid #2f2d29;padding-left:0!important;padding-right:16px}}
@@ -425,8 +433,14 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;pa
       <div><span class="n">3</span><h3><span lang="es">Trío</span><span lang="en">Trio</span></h3><p lang="es">El formato clásico del jazz, con contrabajo.</p><p lang="en">The classic jazz format, with double bass.</p></div>
       <div><span class="n">4</span><h3><span lang="es">Cuarteto</span><span lang="en">Quartet</span></h3><p lang="es">Trío más saxo o vientos invitados, para la cena y el baile.</p><p lang="en">Trio plus sax or guest horns, for dinner and dancing.</p></div>
     </div>
-    <p class="fnote" lang="es">Cada paquete incluye backline y producción básica de sonido y luces, con ingeniero de audio y monitoreo in-ear, para eventos de hasta 80 personas. No incluye escenario. Cada propuesta se ajusta al espacio y a los momentos clave del evento: ceremonia, cóctel y cena. <a href="#contacto">Pídenos una cotización</a>.</p>
-    <p class="fnote" lang="en">Every package includes backline and basic sound &amp; lighting production, with an audio engineer and in-ear monitoring, for events of up to 80 guests. Stage not included. Each proposal is tailored to the venue and the key moments of the event: ceremony, cocktail hour and dinner. <a href="#contacto">Ask us for a quote</a>.</p>
+    <h2 style="margin-top:72px"><span lang="es">Paquetes</span><span lang="en">Packages</span></h2>
+    <div class="pkg">
+      <div><h3><span lang="es">Ceremonia</span><span lang="en">Ceremony</span></h3><p class="who"><span lang="es">Solista o dúo</span><span lang="en">Solo or duo</span></p><p lang="es">La entrada, los votos y la salida, con canciones elegidas por ustedes. Un set de 45 minutos.</p><p lang="en">The processional, the vows and the recessional, with songs you choose. One 45-minute set.</p></div>
+      <div><h3><span lang="es">Cóctel y cena</span><span lang="en">Cocktail &amp; Dinner</span></h3><p class="who"><span lang="es">Dúo, trío o cuarteto</span><span lang="en">Duo, trio or quartet</span></p><p lang="es">Standards, bossa y soul a un volumen que deja conversar. Hasta tres sets de 45 minutos.</p><p lang="en">Standards, bossa and soul at a volume that lets guests talk. Up to three 45-minute sets.</p></div>
+      <div><h3><span lang="es">La noche completa</span><span lang="en">The Full Evening</span></h3><p class="who"><span lang="es">De la ceremonia al último brindis</span><span lang="en">From the ceremony to the last toast</span></p><p lang="es">Dúo en la ceremonia, trío o cuarteto en cóctel y cena, y un set final con más pulso. Una sola banda, una sola producción.</p><p lang="en">A duo for the ceremony, trio or quartet for cocktails and dinner, and a closing set with more pulse. One band, one production.</p></div>
+    </div>
+    <p class="fnote" lang="es">Cada paquete incluye backline, sonido y luces básicas, ingeniero de audio y monitoreo in-ear. Para eventos de más de 80 invitados cotizamos la producción de sonido a la medida. También armamos quinteto y paquetes para eventos corporativos. No incluye escenario. Cada propuesta se ajusta al espacio y a los momentos clave del evento: ceremonia, cóctel y cena. <a href="#contacto">Pídenos una cotización</a>.</p>
+    <p class="fnote" lang="en">Every package includes backline, basic sound &amp; lighting, an audio engineer and in-ear monitoring. For events over 80 guests we quote sound production to fit. Quintet and corporate packages are also available. Stage not included. Each proposal is tailored to the venue and the key moments of the event: ceremony, cocktail hour and dinner. <a href="#contacto">Ask us for a quote</a>.</p>
   </div>
 </section>
 
@@ -447,7 +461,7 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;pa
         <label><span lang="es">Sets en vivo (45 min)</span><span lang="en">Live sets (45 min)</span><input id="q-sets" type="number" min="1" max="6" inputmode="numeric"></label>
         <label><span lang="es">Invitados</span><span lang="en">Guests</span><input id="q-guests" type="number" min="1" inputmode="numeric"></label>
         <label><span lang="es">Formato</span><span lang="en">Format</span><select id="q-format"><option value="Solista|Solo">Solista / Solo</option><option value="Dúo|Duo">Dúo / Duo</option><option value="Trío|Trio" selected>Trío / Trio</option><option value="Cuarteto|Quartet">Cuarteto / Quartet</option><option value="Quinteto|Quintet">Quinteto / Quintet</option></select></label>
-        <label class="wide"><span lang="es">Producción de audio</span><span lang="en">Audio production</span><select id="q-audio"><option value="Con producción (backline, sonido y luces básicas, hasta 80 personas)|With production (backline, basic sound &amp; lights, up to 80 guests)">Con producción: backline, sonido y luces básicas (hasta 80 personas) / With production</option><option value="Sin producción de audio (el venue provee el sonido)|Without audio production (venue provides sound)">Sin producción de audio (el venue provee el sonido) / Without audio production</option></select></label>
+        <label class="wide"><span lang="es">Producción de audio</span><span lang="en">Audio production</span><select id="q-audio"><option value="Con producción (backline, sonido y luces básicas)|With production (backline, basic sound &amp; lights)">Con producción: backline, sonido y luces básicas / With production</option><option value="Sin producción de audio (el venue provee el sonido)|Without audio production (venue provides sound)">Sin producción de audio (el venue provee el sonido) / Without audio production</option></select></label>
         <label class="wide"><span lang="es">Venue y ubicación</span><span lang="en">Venue &amp; location</span><input id="q-venue" placeholder="Four Seasons, Cabo del Sol…"></label>
       </div>
       <p class="qerr" id="qerr" role="alert"></p>
@@ -455,7 +469,7 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;pa
         <button type="button" class="btn fill" id="q-mail"><span lang="es">Enviar por correo</span><span lang="en">Send by email</span></button>
         <button type="button" class="btn" id="q-wa"><span lang="es">Enviar por WhatsApp</span><span lang="en">Send via WhatsApp</span></button>
       </div>
-      <p class="qn"><span lang="es">El paquete incluye backline y producción básica de sonido y luces hasta 80 personas; no incluye escenario. </span><span lang="en">Packages include backline and basic sound &amp; lighting for up to 80 guests; stage not included. </span><span lang="es">Se abre tu correo o WhatsApp con los datos listos; puedes agregar lo que quieras antes de enviar.</span><span lang="en">Your email or WhatsApp opens with the details filled in; add anything you like before sending.</span></p>
+      <p class="qn"><span lang="es">El paquete incluye backline, sonido y luces básicas; para más de 80 invitados cotizamos la producción a la medida. No incluye escenario. </span><span lang="en">Packages include backline and basic sound &amp; lighting; for more than 80 guests we quote production to fit. Stage not included. </span><span lang="es">Se abre tu correo o WhatsApp con los datos listos; puedes agregar lo que quieras antes de enviar.</span><span lang="en">Your email or WhatsApp opens with the details filled in; add anything you like before sending.</span></p>
     </form>
     <div class="clist">
       <a href="mailto:mashamusicinfo@gmail.com"><small>Email</small><b>mashamusicinfo@gmail.com</b></a>
