@@ -171,7 +171,7 @@ textarea.fallback{width:100%;height:160px;font-family:var(--sans);font-size:.8re
   <div class="nojs" id="nojs">Esta vista no está ejecutando la página, por eso "Generar" no responde. Abre el link del generador en Safari o Chrome. Si abriste el archivo desde WhatsApp o desde Archivos, esa vista previa no funciona.</div>
   <header class="top">
     <div class="brand">
-      <h1>Másha Music</h1>
+      <h1>Másha Music Band</h1>
       <p>Generador de setlists · Song Book oficial</p>
     </div>
     <div class="event">
@@ -259,7 +259,7 @@ textarea.fallback{width:100%;height:160px;font-family:var(--sans);font-size:.8re
 <div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-label="Imagen del setlist">
   <div class="modal-box">
     <p class="hint" style="font-size:.85rem;color:var(--ink)">En el teléfono, mantén presionada la imagen y elige <b>Compartir</b> o <b>Guardar imagen</b>, y luego envíala por WhatsApp. En la computadora usa "Copiar imagen" y pégala en el chat.</p>
-    <img id="shot" alt="Setlist de Másha Music">
+    <img id="shot" alt="Setlist de Másha Music Band">
     <div class="actions">
       <button class="btn" id="copyImg">Copiar imagen</button>
       <button class="btn ghost" id="closeModal">Cerrar</button>
@@ -823,7 +823,7 @@ function drawImage(){
   const cv=document.createElement("canvas"); cv.width=W; cv.height=H; const g=cv.getContext("2d");
   g.fillStyle=C.paper; g.fillRect(0,0,W,H);
   let y=P;
-  g.fillStyle=C.ink; g.font=`400 76px ${serif}`; g.textBaseline="alphabetic"; g.fillText("Másha Music",P,y+64); y+=104;
+  g.fillStyle=C.ink; g.font=`400 76px ${serif}`; g.textBaseline="alphabetic"; g.fillText("Másha Music Band",P,y+64); y+=104;
   g.fillStyle=C.muted; g.font=`500 22px ${sans}`;
   const sub=("SETLIST · "+(state.quien!=="Libre"?state.quien.toUpperCase()+" · ":"")+(state.formato==="Trío"?"TRÍO":"CUARTETO")+" · "+state.sets+(state.sets>1?" SETS":" SET")+" DE 45 MIN").split("").join(String.fromCharCode(8202));
   g.fillText(sub,P,y+24); y+=46;
