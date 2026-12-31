@@ -1,0 +1,15 @@
+[
+  {
+    "id": "liga-mac",
+    "cita_es": "Conocí a Mariano gracias a uno de nuestros consejeros y, desde el primer momento, él y su equipo de músicos profesionales mostraron una gran sensibilidad hacia nuestra causa y una generosa disposición para colaborar. Trabajar con Mariano y su equipo es realmente muy fácil. Conocen a nuestras audiencias, entienden perfectamente el ambiente que buscamos crear en cada evento y saben cómo lograrlo. Una vez que acordamos los detalles, podemos despreocuparnos de la parte musical porque sabemos que está en excelentes manos. El éxito de nuestros eventos depende, en gran medida, del trabajo en equipo, y Mariano y sus músicos saben muy bien cómo ser parte de él.",
+    "cita_en": "I met Mariano through one of our board members and, from the very first moment, he and his team of professional musicians showed great sensitivity toward our cause and a generous willingness to collaborate. Working with Mariano and his team is truly very easy. They know our audiences, understand perfectly the atmosphere we want to create at each event, and know how to achieve it. Once we agree on the details, we can stop worrying about the music because we know it is in excellent hands. The success of our events depends, to a great extent, on teamwork, and Mariano and his musicians know very well how to be part of it.",
+    "cita_en_revision": "TODO: traducción pendiente de revisión de Marian. Borrar esta línea al aprobarla.",
+    "nombre": "Elva Haro",
+    "cargo_es": "Directora Ejecutiva",
+    "cargo_en": "Executive Director",
+    "organizacion": "Liga MAC",
+    "logo": "img/clientes/liga-mac.png",
+    "nota_es": "Masha Music colabora con Liga MAC como amable patrocinador, ayudando a que sus eventos se realicen con muy pocos gastos.",
+    "nota_en": "Masha Music supports Liga MAC as a kind sponsor, helping keep their events low-cost."
+  }
+]

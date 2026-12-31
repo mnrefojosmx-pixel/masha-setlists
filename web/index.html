@@ -46,6 +46,7 @@ nav .links a:hover{opacity:1;text-decoration:underline;text-underline-offset:5px
 .lg button{font:inherit;color:inherit;background:none;border:1px solid transparent;padding:8px 10px;min-height:40px;cursor:pointer;opacity:.6}
 .lg button[aria-pressed=true]{opacity:1;border-color:currentColor}
 button:focus-visible,a:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
+@media(max-width:1040px){nav .links{gap:14px}}
 @media(max-width:820px){nav .links{display:none}}
 
 /* hero (minimal) */
@@ -122,12 +123,36 @@ section{padding-block:clamp(72px,10vw,128px)}
 .vlist span:not(:last-child)::after{content:"·";margin:0 .45em;color:var(--brass)}
 .vlist small{font-family:var(--body);font-size:14px;color:var(--muted);margin-left:.4em}
 
+/* testimonials: datos en data/resenas.json */
+.tst{border-top:1px solid var(--line)}
+.tst .ghead{margin-bottom:40px}
+.tlist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.tlist.one{grid-template-columns:minmax(0,1fr)}
+.titem{display:flex;flex-direction:column}
+.tcard{margin:0;flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:32px;border:1px solid var(--line);padding:clamp(24px,4vw,48px)}
+.tcard blockquote{margin:0;font-family:var(--display);font-size:clamp(16px,1.6vw,19px);line-height:1.7;color:var(--soft)}
+.tcard blockquote span::before{content:"“"}.tcard blockquote span::after{content:"”"}
+.tcard figcaption{display:flex;align-items:center;gap:20px;font-size:14px;line-height:1.45;color:var(--muted)}
+.tcard cite{display:block;font-family:var(--display);font-style:normal;font-size:19px;color:var(--ink);margin-bottom:4px}
+.tcard .org{display:block}
+.tcard img{flex:none;width:116px;height:116px;padding:8px;object-fit:contain;border-radius:50%;background:#F4F3EF;filter:grayscale(1);transition:filter .3s}
+.tcard:hover img{filter:none}
+.tnote{font-size:14px;color:var(--muted);margin:16px 0 0;max-width:70ch}
+@media(min-width:821px){.one .tcard{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.4fr);gap:clamp(32px,5vw,72px);align-items:center}
+.one .tcard figcaption{order:-1;flex-direction:column;align-items:flex-start}.one .tcard img{width:176px;height:176px}}
+.tlist.car{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:58%;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;scrollbar-width:thin}
+.car .titem{scroll-snap-align:start}
+.tlist:focus-visible{outline:2px solid var(--brass);outline-offset:4px}
+@media(max-width:820px){.tlist:not(.car){grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.tlist.car{grid-auto-columns:88%}}
+
 /* gallery */
 .gal{padding-block:0 clamp(72px,10vw,128px)}
 .strip{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(260px,38%);gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;scrollbar-width:thin}
 .strip img{width:100%;height:clamp(320px,48vw,560px);object-fit:cover;scroll-snap-align:start}
 .ghead{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:24px}
 .arrows{display:flex;gap:8px}
+.arrows[hidden]{display:none}
 .arrows button{width:48px;height:48px;border:1px solid var(--ink);background:none;color:var(--ink);font-size:20px;cursor:pointer}
 @media(max-width:600px){.strip{grid-auto-columns:82%}}
 
@@ -237,6 +262,7 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;pa
       <a href="#repertorio"><span lang="es">Repertorio</span><span lang="en">Repertoire</span></a>
       <a href="#galeria"><span lang="es">Galería</span><span lang="en">Gallery</span></a>
       <a href="#fourseasons">Videos</a>
+      <a href="#resenas"><span lang="es">Reseñas</span><span lang="en">Testimonials</span></a>
       <a href="#residencia"><span lang="es">Residencia</span><span lang="en">Residency</span></a>
       <a href="#contacto"><span lang="es">Cotizar</span><span lang="en">Quote</span></a>
     </div>
@@ -266,6 +292,7 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;pa
       <a href="#repertorio"><span lang="es">Repertorio</span><span lang="en">Repertoire</span></a>
       <a href="#galeria"><span lang="es">Galería</span><span lang="en">Gallery</span></a>
       <a href="#fourseasons">Videos</a>
+      <a href="#resenas"><span lang="es">Reseñas</span><span lang="en">Testimonials</span></a>
       <a href="#residencia"><span lang="es">Residencia</span><span lang="en">Residency</span></a>
       <a href="#festivales"><span lang="es">Festivales</span><span lang="en">Festivals</span></a>
       <a href="#contacto"><span lang="es">Cotizar</span><span lang="en">Quote</span></a>
@@ -392,8 +419,19 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;pa
     <p class="kick"><span lang="es">Dónde nos escucharon</span><span lang="en">Where you’ve heard us</span></p>
     <h2><span lang="es">Hoteles, restaurantes y festivales de la región.</span><span lang="en">Hotels, restaurants and festivals across the region.</span></h2>
     <div class="vlist">
-      <span>Four Seasons</span><span>El Ganzo</span><span>Flamboyant</span><span>Violeta Wine Bar</span><span>La Copa</span><span>Flora Farms</span><span>Penca</span><span>dūm</span><span>San José Jazz Weekend</span><span>Portfolio Jazz Festival <small>Todos Santos</small></span>
+      <span>Four Seasons</span><span>El Ganzo</span><span>Flamboyant</span><span>Violeta Wine Bar</span><span>La Copa</span><span>Flora Farms</span><span>Penca</span><span>dūm</span><span>Liga MAC</span><span>San José Jazz Weekend</span><span>Portfolio Jazz Festival <small>Todos Santos</small></span>
     </div>
+  </div>
+</section>
+
+<section class="tst" id="resenas">
+  <div class="in">
+    <div class="ghead">
+      <div><p class="kick"><span lang="es">Reseñas</span><span lang="en">Testimonials</span></p>
+      <h2><span lang="es">Lo que dicen de nosotros</span><span lang="en">What our clients say</span></h2></div>
+      <div class="arrows" id="t-arrows" hidden><button id="t-prev" aria-label="Reseña anterior / Previous testimonial">←</button><button id="t-next" aria-label="Reseña siguiente / Next testimonial">→</button></div>
+    </div>
+    <div class="tlist" id="tlist"></div>
   </div>
 </section>
 
@@ -494,6 +532,31 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;pa
   strip.addEventListener('keydown',e=>{if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
   document.querySelectorAll('section video').forEach(v=>v.addEventListener('play',()=>document.querySelectorAll('section video').forEach(o=>o!==v&&o.pause())));
   document.querySelectorAll('.vid').forEach(b=>b.addEventListener('click',()=>{const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+b.dataset.id+'?autoplay=1&rel=0';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.title=b.getAttribute('aria-label');b.querySelector('img').replaceWith(f);b.querySelector('.play').remove();b.style.cursor='default'},{once:true}));
+  // Reseñas: para sumar una, agregar un bloque en data/resenas.json. Con 3 o más se activa el carrusel.
+  const mk=(t,c,...k)=>{const e=document.createElement(t);if(c)e.className=c;e.append(...k);return e};
+  const bi=(a,b)=>[['es',a],['en',b]].map(([l,t])=>{const s=mk('span','',t||'');s.lang=l;return s});
+  const card=r=>{
+    const who=mk('div','',mk('cite','',r.nombre),...bi(r.cargo_es,r.cargo_en),mk('span','org',r.organizacion)),cap=mk('figcaption','',who);
+    if(r.logo){const i=mk('img');i.src=r.logo;i.alt='Logo '+r.organizacion;i.width=i.height=116;i.loading='lazy';cap.prepend(i)}
+    const it=mk('div','titem',mk('figure','tcard',mk('blockquote','',...bi(r.cita_es,r.cita_en)),cap));
+    if(r.nota_es||r.nota_en)it.append(mk('p','tnote',...bi(r.nota_es,r.nota_en)));
+    return it};
+  const tl=document.getElementById('tlist');
+  fetch('data/resenas.json').then(r=>r.ok?r.json():Promise.reject(r.status)).then(d=>{
+    if(!d.length)throw 'sin reseñas';
+    tl.append(...d.map(card));tl.classList.toggle('one',d.length===1);
+    if(d.length>2){
+      const go=n=>tl.scrollBy({left:n*(tl.firstElementChild.offsetWidth+24),behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+      tl.classList.add('car');tl.tabIndex=0;tl.setAttribute('role','region');tl.setAttribute('aria-label','Reseñas / Testimonials');
+      document.getElementById('t-arrows').hidden=false;
+      document.getElementById('t-prev').addEventListener('click',()=>go(-1));
+      document.getElementById('t-next').addEventListener('click',()=>go(1));
+      tl.addEventListener('keydown',e=>{const n={ArrowRight:1,ArrowLeft:-1}[e.key];if(n){e.preventDefault();go(n)}});
+    }
+    // Las tarjetas llegan después del salto al ancla: se corrige la posición si el destino queda de aquí para abajo.
+    const s=document.getElementById('resenas'),t=location.hash&&document.getElementById(location.hash.slice(1));
+    if(t&&(t===s||s.compareDocumentPosition(t)&4))t.scrollIntoView({behavior:'instant'});
+  }).catch(()=>{document.getElementById('resenas').hidden=true;document.querySelectorAll('a[href="#resenas"]').forEach(a=>a.hidden=true)});
   const q=id=>document.getElementById('q-'+id);
   const msg=()=>{const L=root.dataset.l,pick=v=>v.split('|')[L==='en'?1:0],f=['name','date','time','hours','sets','guests','venue'].reduce((o,k)=>(o[k]=q(k).value.trim(),o),{});
     if(!f.name||!f.date){document.getElementById('qerr').textContent=L==='en'?'Please add your name and the event date.':'Agrega tu nombre y la fecha del evento.';return null}
